@@ -72,34 +72,37 @@
 
   /* Top HUD (no music bar anywhere!) */
   #topHud {
-    position: absolute; top: calc(max(12px, env(safe-area-inset-top, 12px)) + 12px);
-    left: 13px; right: 13px; display: flex; align-items: center; justify-content: space-between;
+    position: absolute; top: calc(max(10px, env(safe-area-inset-top, 10px)) + 12px);
+    left: 11px; right: 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     z-index: 70; transition: opacity 0.25s ease;
   }
   .hud-brand {
     display: flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em;
-    text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
-    background: rgba(8,8,12,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.16);
-    color: #fff;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 7px 11px; min-height: 34px; border-radius: 999px;
+    background: rgba(8,8,12,0.68); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,0.22);
+    color: #fff; white-space: nowrap;
   }
-  .hud-dot { width: 6.5px; height: 6.5px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 8px var(--volt); }
-  .hud-actions { display: flex; gap: 5px; align-items: center; }
+  .hud-dot { width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 8px var(--volt); flex-shrink: 0; }
+  .hud-actions { display: flex; gap: 6px; align-items: center; }
   .hud-btn {
-    border: 1px solid rgba(255,255,255,0.22); background: rgba(8,8,12,0.58);
+    border: 1.5px solid rgba(255,255,255,0.28); background: rgba(8,8,12,0.72);
     backdrop-filter: blur(10px); color: #fff; border-radius: 999px;
-    padding: 4px 9px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; cursor: pointer;
+    min-height: 34px; padding: 6px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
   }
+  .hud-btn:active { transform: scale(0.93); }
+  #pauseBtn { min-width: 38px; font-size: 12.5px; padding: 6px 10px; }
   .hud-counter {
-    font-family: var(--mono); font-size: 9.5px; font-weight: 800;
-    padding: 4px 8px; border-radius: 999px;
-    background: rgba(8,8,12,0.58); border: 1px solid rgba(255,255,255,0.16); color: #fff;
+    font-family: var(--mono); font-size: 11px; font-weight: 900; min-height: 34px;
+    padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: rgba(8,8,12,0.72); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; white-space: nowrap;
   }
 
   #restoreUiBtn {
     position: absolute; top: 14px; right: 14px; z-index: 85; opacity: 0; pointer-events: none;
-    border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.45);
-    color: #fff; border-radius: 999px; padding: 4px 10px; font-family: var(--mono); font-size: 10px; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.62);
+    color: #fff; border-radius: 999px; min-height: 34px; padding: 6px 12px; font-family: var(--mono); font-size: 11px; font-weight: 800;
     cursor: pointer; transition: opacity 0.2s ease;
   }
   #stage.clean-ui #progressWrap,
@@ -119,15 +122,17 @@
   #stage.capturing .clean-hide { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #stage.capturing #grain { display: none !important; }
 
-  .hud-shot { padding: 4px 7px; font-size: 10.5px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  .hud-shot { min-width: 36px; padding: 6px 9px; font-size: 14px; line-height: 1; }
   .hud-shot:active { transform: scale(0.92); }
   .hud-shot:disabled { opacity: 0.55; cursor: wait; }
-  @media (max-width: 390px) {
-    #topHud { left: 10px; right: 10px; }
-    .hud-brand { font-size: 8.5px; padding: 4px 7px; gap: 5px; }
-    .hud-actions { gap: 4px; }
-    .hud-btn, .hud-counter { font-size: 8.5px; padding: 4px 7px; }
-    .hud-shot { padding: 4px 6px; font-size: 10px; }
+  @media (max-width: 400px) {
+    #topHud { left: 8px; right: 8px; }
+    .hud-brand { font-size: 9.5px; padding: 6px 9px; }
+    .hud-brand .hb-word { display: none; }
+    .hud-actions { gap: 5px; }
+    .hud-btn { font-size: 10.5px; padding: 6px 10px; }
+    .hud-counter { font-size: 10.5px; padding: 6px 8px; }
+    .hud-shot { min-width: 34px; padding: 6px 8px; font-size: 13px; }
   }
 
   #shotFlash {
@@ -179,9 +184,12 @@
   .shot-btn.hidden { display: none; }
 
   /* Tap Zones */
-  #tapLeft, #tapRight { position: absolute; top: 56px; bottom: 24px; width: 26%; z-index: 50; cursor: pointer; }
+  #tapLeft, #tapRight { position: absolute; top: 72px; bottom: 48px; width: 24%; z-index: 50; cursor: pointer; }
   #tapLeft { left: 0; } #tapRight { right: 0; }
-  #tapCenter { position: absolute; top: 56px; bottom: 24px; left: 26%; right: 26%; z-index: 49; cursor: pointer; }
+  #tapCenter { position: absolute; top: 72px; bottom: 48px; left: 24%; right: 24%; z-index: 49; cursor: pointer; }
+  #stage.on-finale #tapLeft,
+  #stage.on-finale #tapCenter,
+  #stage.on-finale #tapRight { pointer-events: none; }
   #navHint {
     position: fixed; bottom: 10px; font-family: var(--mono); font-size: 10.5px;
     color: rgba(255,255,255,0.45); pointer-events: none;
@@ -194,7 +202,7 @@
   .card {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: center;
-    padding: 58px 18px 28px; overflow: hidden;
+    padding: 66px 18px 26px; overflow: hidden;
     opacity: 0; pointer-events: none;
     transform: translateX(24px) scale(0.985);
     transition: opacity 0.34s ease, transform 0.46s var(--snap);
@@ -207,9 +215,9 @@
   /* Shared Typography */
   .kicker {
     display: inline-flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 9.5px; font-weight: 800;
-    letter-spacing: 0.12em; text-transform: uppercase;
-    padding: 3.5px 9px; border-radius: 999px; width: fit-content; margin-bottom: 8px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; width: fit-content; margin-bottom: 8px;
   }
   .kicker.dark { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
   .kicker.ink { background: var(--ink); color: var(--volt); }
@@ -348,55 +356,52 @@
      CARD 2: LEADERBOARD — BOTTOM-TO-TOP SLOW REVEAL (11s)
      ========================================================= */
   .c2 { background: var(--cream); color: var(--ink); }
-  .c2-sub { font-size: 12px; font-weight: 700; color: #40404d; margin-top: 4px; }
-  .c2-legend { display: flex; gap: 10px; margin: 10px 0 9px; font-family: var(--mono); font-size: 9px; font-weight: 800; text-transform: uppercase; }
-  .leg-dot { display: inline-flex; align-items: center; gap: 4px; }
-  .leg-dot i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
-  .lb-list { display: flex; flex-direction: column; gap: 9px; }
+  .c2-legend { display: flex; gap: 13px; margin: 12px 0 11px; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .leg-dot { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+  .lb-list { display: flex; flex-direction: column; gap: 11px; }
   .lb-card {
-    background: #fff; border: 1.5px solid var(--ink); border-radius: 16px;
-    padding: 9px 10px; box-shadow: 3px 3px 0 var(--ink);
-    display: flex; align-items: center; gap: 9px;
+    background: #fff; border: 2px solid var(--ink); border-radius: 18px;
+    padding: 11px 12px; box-shadow: 3px 3px 0 var(--ink);
+    display: flex; align-items: center; gap: 11px;
     opacity: 0; transform: translateY(22px) scale(0.96);
   }
   .card.active .lb-card { animation: popUp 0.55s var(--spring) forwards; animation-delay: var(--rd, 0.2s); }
   .lb-card.top { background: #fff9db; }
-  .lb-card img { width: 42px; height: 42px; border: 2px solid var(--ink); flex-shrink: 0; }
+  .lb-card img { width: 52px; height: 52px; border: 2.5px solid var(--ink); flex-shrink: 0; }
   .lb-body { flex: 1; min-width: 0; }
-  .lb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .lb-name { font-size: 13px; font-weight: 900; letter-spacing: -0.02em; }
-  .lb-tag { font-family: var(--mono); font-size: 8.2px; font-weight: 800; padding: 1.5px 5px; border-radius: 4px; background: var(--ink); color: var(--volt); margin-left: 4px; vertical-align: middle; }
+  .lb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 6px; }
+  .lb-name { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+  .lb-tag { font-family: var(--mono); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--ink); color: var(--volt); margin-left: 5px; vertical-align: middle; }
   .lb-tag.pink { background: var(--coral); color: #fff; }
-  .lb-num { font-family: var(--mono); font-size: 12px; font-weight: 900; }
-  .lb-stack { height: 13px; border-radius: 99px; background: #e8e3d9; overflow: hidden; display: flex; }
+  .lb-num { font-family: var(--mono); font-size: 17px; font-weight: 900; }
+  .lb-stack { height: 16px; border-radius: 99px; background: #e8e3d9; overflow: hidden; display: flex; }
   .lb-seg { height: 100%; width: 0%; }
   .lb-seg.txt { background: var(--ink); }
   .lb-seg.med { background: var(--cobalt); }
   .lb-seg.lnk { background: var(--coral); }
-  .lb-meta { font-family: var(--mono); font-size: 8.5px; font-weight: 700; color: #525260; margin-top: 3px; }
 
   /* =========================================================
-     CARD 3: REACTION ECONOMY — APRIL THEN CANDICE SLOW (13s)
+     CARD 4: REACTION ECONOMY — APRIL THEN CANDICE SLOW (12.5s)
      ========================================================= */
   .c3 { background: var(--volt); color: var(--ink); }
-  .mosaic-grid { display: flex; flex-direction: column; gap: 11px; margin-top: 10px; }
+  .mosaic-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
   .mosaic-box {
-    background: var(--ink); color: #fff; border-radius: 22px; padding: 13px 13px 12px;
+    background: var(--ink); color: #fff; border-radius: 24px; padding: 15px 15px 14px;
     box-shadow: 0 12px 26px rgba(13,13,19,0.22);
     opacity: 0; transform: translateY(20px) scale(0.95);
     transition: opacity 0.45s ease, transform 0.55s var(--spring);
   }
   .mosaic-box.on { opacity: 1; transform: translateY(0) scale(1); }
-  .mosaic-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-  .mosaic-head img { width: 46px; height: 46px; border: 2.5px solid var(--volt); flex-shrink: 0; }
+  .mosaic-head { display: flex; align-items: center; gap: 13px; margin-bottom: 10px; }
+  .mosaic-head img { width: 80px; height: 80px; border: 3.5px solid var(--volt); flex-shrink: 0; }
   .mosaic-head.candice img { border-color: var(--coral); }
-  .mosaic-head strong { display: block; font-size: 14px; font-weight: 900; letter-spacing: -0.02em; }
-  .mosaic-head small { font-family: var(--mono); font-size: 9.2px; color: rgba(255,255,255,0.75); }
+  .mosaic-head strong { display: block; font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
   .mosaic-cloud {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-    gap: 5px 8px; min-height: 100px; padding: 5px 2px;
+    gap: 6px 10px; min-height: 112px; padding: 8px 4px;
     background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.08), transparent 72%);
-    border-radius: 14px;
+    border-radius: 16px;
   }
   .em-tile {
     display: inline-flex; align-items: center; justify-content: center; line-height: 1;
@@ -405,71 +410,61 @@
     filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
   }
   .em-tile.show { opacity: 1; transform: scale(1) rotate(var(--er, 0deg)); }
-  .em-badge { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; justify-content: center; }
-  .em-chip { font-family: var(--mono); font-size: 9px; font-weight: 800; background: rgba(255,255,255,0.12); padding: 2.5px 6.5px; border-radius: 999px; }
-  .c3-teaser {
-    margin-top: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 12px;
-    padding: 8px 11px; display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 3px 3px 0 var(--ink); font-family: var(--mono); font-size: 10px; font-weight: 900;
-    opacity: 0; transform: scale(1.2); transition: all 0.42s var(--spring);
-  }
-  .c3-teaser.show { opacity: 1; transform: scale(1); }
-  .c3-teaser b { color: #dc2626; font-size: 12px; }
 
   /* =========================================================
-     CARD 4: MONTHLY PULSE — SLOW MONTH-BY-MONTH, CLEAN (11s)
+     CARD 5: MONTHLY PULSE — SLOW MONTH-BY-MONTH, CLEAN (11s)
      ========================================================= */
   .c4 { background: linear-gradient(165deg, #1b3fff 0%, #102080 58%, #070b24 100%); }
   .c4-panel {
     background: rgba(7,11,36,0.64); border: 1px solid rgba(255,255,255,0.2);
     border-radius: 22px; padding: 18px 12px 14px; margin-top: 16px;
   }
-  .c4-leg { display: flex; gap: 14px; font-family: var(--mono); font-size: 9.5px; font-weight: 800; margin-bottom: 10px; padding-left: 4px; text-transform: uppercase; }
+  .c4-leg { display: flex; gap: 14px; font-family: var(--mono); font-size: 11px; font-weight: 800; margin-bottom: 10px; padding-left: 4px; text-transform: uppercase; }
   .c4-leg span { display: inline-flex; align-items: center; gap: 5px; }
-  .c4-leg i { width: 10px; height: 7px; border-radius: 2px; display: inline-block; }
+  .c4-leg i { width: 11px; height: 8px; border-radius: 2px; display: inline-block; }
   .c4-svg { width: 100%; height: auto; display: block; }
-  .c4-note { margin-top: 12px; text-align: center; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.82); }
+  .c4-note { margin-top: 13px; text-align: center; font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.9); }
 
   /* =========================================================
-     CARD 5: REAL TOP TOPICS OF 2026 (REPLACES CORKSCREW!) (9s)
+     CARD 6: REAL TOP TOPICS OF 2026 (17.5s)
      ========================================================= */
   .c5 { background: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #090d16 100%); }
-  .tp-list { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
+  .tp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .tp-row {
-    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 16px; padding: 10px 12px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 15px; padding: 8.5px 12px;
   }
-  .tp-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
-  .tp-top strong { font-size: 13.5px; font-weight: 900; }
-  .tp-top span { font-family: var(--mono); font-size: 11.5px; font-weight: 900; color: var(--volt); }
+  .tp-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .tp-top strong { font-size: 15px; font-weight: 900; }
+  .tp-top span { font-family: var(--mono); font-size: 13px; font-weight: 900; color: var(--volt); }
   .tp-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .tp-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--volt)); }
-  .tp-sub { font-family: var(--mono); font-size: 8.8px; color: rgba(255,255,255,0.72); margin-top: 4px; }
+  .tp-sub { font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.78); margin-top: 3px; }
   .tp-foot {
-    margin-top: 12px; text-align: center; font-family: var(--mono); font-size: 9.2px;
-    color: rgba(255,255,255,0.68); background: rgba(255,255,255,0.06); padding: 7px 10px; border-radius: 10px;
+    margin-top: 9px; text-align: center; font-family: var(--mono); font-size: 10px;
+    color: rgba(255,255,255,0.78); background: rgba(255,255,255,0.07); padding: 7px 10px; border-radius: 10px;
   }
 
   /* =========================================================
-     CARD 8: CANDICE'S HOUSE — FULL 2026 TIMELINE (12.5s)
+     CARD 8: CANDICE'S HOUSE — FULL 2026 TIMELINE (15s)
      ========================================================= */
   .c6 { background: #ecfdf5; color: #052e16; align-items: center; text-align: center; }
   .house-hero { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 11px; }
-  .house-hero img { width: 76px; height: 76px; border: 3.5px solid #052e16; box-shadow: 0 10px 22px rgba(5,46,22,0.22); }
-  .house-emoji { font-size: 48px; line-height: 1; }
-  .h-timeline { width: 100%; display: flex; flex-direction: column; gap: 6.5px; text-align: left; }
+  .house-hero img { width: 82px; height: 82px; border: 3.5px solid #052e16; box-shadow: 0 10px 22px rgba(5,46,22,0.22); }
+  .house-emoji { font-size: 50px; line-height: 1; }
+  .h-timeline { width: 100%; display: flex; flex-direction: column; gap: 7px; text-align: left; }
   .ht-item {
-    background: #fff; border: 2px solid #052e16; border-radius: 14px; padding: 7px 10px;
+    background: #fff; border: 2px solid #052e16; border-radius: 14px; padding: 7.5px 11px;
     box-shadow: 3px 3px 0 #052e16; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .ht-item.early { background: #f0fdf4; border-style: dashed; }
   .ht-item.big { background: var(--volt); }
-  .ht-item strong { display: block; font-size: 12px; font-weight: 900; line-height: 1.15; }
-  .ht-item em { display: block; font-style: normal; font-size: 9.5px; font-weight: 700; color: #166534; margin-top: 1.5px; line-height: 1.18; }
-  .ht-item small { font-family: var(--mono); font-size: 8.2px; color: #166534; font-weight: 900; letter-spacing: 0.03em; }
-  .ht-item .ht-ic { font-size: 19px; flex-shrink: 0; }
+  .ht-item strong { display: block; font-size: 13.5px; font-weight: 900; line-height: 1.15; }
+  .ht-item em { display: block; font-style: normal; font-size: 10.8px; font-weight: 700; color: #166534; margin-top: 2px; line-height: 1.2; }
+  .ht-item small { font-family: var(--mono); font-size: 9px; color: #166534; font-weight: 900; letter-spacing: 0.03em; }
+  .ht-item .ht-ic { font-size: 20px; flex-shrink: 0; }
   .ht-thumb { width: 78px; height: 42px; object-fit: cover; border-radius: 8px; border: 1.5px solid #052e16; flex-shrink: 0; }
-  .c6-foot { margin-top: 9px; font-size: 10.8px; font-weight: 800; color: #166534; }
+  .c6-foot { margin-top: 9px; font-size: 12px; font-weight: 800; color: #166534; }
 
   /* =========================================================
      CARD 9: ACT II — LEAD-IN -> 82.7% -> LOGOS -> ANIMATED ZUCK (21s)
@@ -576,14 +571,14 @@
   .flip-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
   .flip-cap {
     position: absolute; left: 9px; right: 9px; bottom: 9px;
-    background: rgba(8,8,12,0.88); border: 1.5px solid var(--volt);
-    backdrop-filter: blur(8px); border-radius: 13px; padding: 7px 10px;
+    background: rgba(8,8,12,0.9); border: 1.5px solid var(--volt);
+    backdrop-filter: blur(8px); border-radius: 13px; padding: 8px 11px;
   }
-  .flip-cap strong { display: block; font-family: var(--mono); font-size: 11px; font-weight: 900; color: var(--volt); }
-  .flip-cap span { font-size: 10.5px; font-weight: 700; color: #fff; }
-  .flip-dots { display: flex; gap: 6px; margin-top: 7px; }
-  .fdot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); cursor: pointer; }
-  .fdot.on { width: 20px; border-radius: 99px; background: var(--volt); }
+  .flip-cap strong { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 900; color: var(--volt); }
+  .flip-cap span { font-size: 12px; font-weight: 700; color: #fff; }
+  .flip-dots { display: flex; gap: 8px; margin-top: 9px; align-items: center; }
+  .fdot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.34); cursor: pointer; }
+  .fdot.on { width: 26px; border-radius: 99px; background: var(--volt); }
 
   /* =========================================================
      CARD 11: TOP PLATFORMS (DEDICATED, CLEAN) (11s)
@@ -595,19 +590,19 @@
     border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px;
   }
   .pl-row.meta { border-color: rgba(198,255,0,0.45); }
-  .pl-ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(255,255,255,0.08); }
-  .pl-ic svg { width: 22px; height: 22px; }
+  .pl-ic { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(255,255,255,0.08); }
+  .pl-ic svg { width: 24px; height: 24px; }
   .pl-body { flex: 1; min-width: 0; }
-  .pl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .pl-head strong { font-size: 13.5px; font-weight: 900; }
-  .pl-head b { font-family: var(--mono); font-size: 15px; font-weight: 900; color: var(--volt); }
-  .pl-track { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+  .pl-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .pl-head strong { font-size: 16px; font-weight: 900; }
+  .pl-head b { font-family: var(--mono); font-size: 18px; font-weight: 900; color: var(--volt); }
+  .pl-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .pl-fill { height: 100%; width: 0%; border-radius: 99px; background: var(--volt); }
   .pl-fill.dim { background: #64748b; }
-  .pl-sub { font-family: var(--mono); font-size: 8.4px; color: rgba(255,255,255,0.68); margin-top: 3px; }
+  .pl-sub { font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.78); margin-top: 4px; }
   .meta-callout {
     margin-top: 12px; border: 2px solid var(--volt); border-radius: 12px;
-    padding: 8px 11px; text-align: center; font-family: var(--mono); font-size: 10.5px; font-weight: 900; color: var(--volt);
+    padding: 9px 12px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 900; color: var(--volt);
     background: rgba(198,255,0,0.08);
   }
 
@@ -635,8 +630,8 @@
   .pace-num { min-width: 72px; text-align: center; flex-shrink: 0; }
   .pace-num strong { display: block; font-size: 32px; font-weight: 900; line-height: 0.92; letter-spacing: -0.04em; }
   .pace-num small { font-family: var(--mono); font-size: 8.5px; font-weight: 900; text-transform: uppercase; opacity: 0.85; }
-  .pace-txt strong { display: block; font-size: 14.5px; font-weight: 900; line-height: 1.15; }
-  .pace-txt span { display: block; font-size: 11px; opacity: 0.86; font-weight: 600; margin-top: 2px; line-height: 1.25; }
+  .pace-txt strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.15; }
+  .pace-txt span { display: block; font-size: 12.2px; opacity: 0.9; font-weight: 600; margin-top: 2px; line-height: 1.25; }
   .c10-manic {
     position: absolute; inset: 0; z-index: 20;
     background: radial-gradient(circle at 50% 42%, #dc2626 0%, #450a0a 56%, #0b0405 100%);
@@ -652,26 +647,26 @@
   }
   .manic-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; will-change: transform; }
   .c10-manic h2 { position: relative; z-index: 2; font-size: clamp(24px, 7vw, 30px); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; color: #fff; }
-  .c10-manic p { position: relative; z-index: 2; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; }
+  .c10-manic p { position: relative; z-index: 2; font-family: var(--mono); font-size: 10.8px; font-weight: 800; color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; }
   /* =========================================================
      CARD 15: STANDALONE "BUZZ! BUZZ! DING!" REACTION CARD (9s)
      ========================================================= */
   .cbuzz {
     background: radial-gradient(circle at 50% 42%, #7e22ce 0%, #1e1b4b 58%, #090614 100%);
-    align-items: center; text-align: center; padding: 54px 16px 22px; gap: 6px;
+    align-items: center; text-align: center; padding: 62px 16px 22px; gap: 6px;
   }
-  .cbuzz h2 { font-size: clamp(23px, 6.8vw, 30px); font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: #fff; margin-bottom: 4px; }
+  .cbuzz h2 { font-size: clamp(24px, 7vw, 31px); font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: #fff; margin-bottom: 4px; }
   .buzz-frame {
-    width: 100%; max-width: 342px; flex: 1; min-height: 0; max-height: 458px;
+    width: 100%; max-width: 342px; flex: 1; min-height: 0; max-height: 454px;
     border-radius: 22px; overflow: hidden; border: 3px solid var(--volt);
     box-shadow: 0 22px 54px rgba(0,0,0,0.65), 0 0 26px rgba(198,255,0,0.22); will-change: transform;
   }
   .buzz-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-  .buzz-cap { margin-top: 8px; font-size: 13.5px; font-weight: 900; line-height: 1.22; color: #fff; }
-  .buzz-cap span { display: block; margin-top: 2px; font-family: var(--mono); font-size: 9.6px; color: var(--volt); letter-spacing: 0.04em; }
+  .buzz-cap { margin-top: 8px; font-size: 15.5px; font-weight: 900; line-height: 1.22; color: #fff; }
+  .buzz-cap span { display: block; margin-top: 3px; font-family: var(--mono); font-size: 10.8px; color: var(--volt); letter-spacing: 0.03em; }
 
   /* =========================================================
-     CARD 14: TIME-OF-DAY PLOT (ET) + EARLIEST / LATEST (16s)
+     CARD 16: TIME-OF-DAY PLOT (ET) + EARLIEST / LATEST (16s)
      ========================================================= */
   .c11 { background: radial-gradient(circle at 20% 8%, #0e7490 0%, #09131c 48%, #06060b 100%); }
   .tod-panel {
@@ -682,56 +677,56 @@
   .ext-cards { display: flex; flex-direction: column; gap: 10px; }
   .ext-card {
     background: rgba(255,255,255,0.08); border-left: 5px solid var(--orange);
-    border-radius: 14px; padding: 11px 13px;
+    border-radius: 14px; padding: 12px 13px;
     opacity: 0; transform: translateY(20px) scale(0.95); will-change: transform, opacity;
   }
   .ext-card.late { border-left-color: var(--cyan); }
-  .ext-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; gap: 6px; }
-  .ext-head strong { font-family: var(--mono); font-size: 10.5px; color: #ff9f6e; letter-spacing: 0.03em; }
+  .ext-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; gap: 6px; }
+  .ext-head strong { font-family: var(--mono); font-size: 11px; color: #ff9f6e; letter-spacing: 0.02em; }
   .ext-card.late .ext-head strong { color: var(--cyan); }
-  .ext-head b { font-family: var(--mono); font-size: 13px; color: var(--volt); white-space: nowrap; }
-  .ext-card p { font-size: 11.4px; font-weight: 700; line-height: 1.28; color: rgba(255,255,255,0.94); }
-  .ext-card small { display: block; font-family: var(--mono); font-size: 8.6px; color: rgba(255,255,255,0.68); margin-top: 3px; }
+  .ext-head b { font-family: var(--mono); font-size: 15px; color: var(--volt); white-space: nowrap; }
+  .ext-card p { font-size: 13px; font-weight: 700; line-height: 1.28; color: rgba(255,255,255,0.96); }
+  .ext-card small { display: block; font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.74); margin-top: 4px; }
 
   /* =========================================================
-     CARD 15: BUSIEST DAY — SAT, DEC 19 (7 LINKS, SLOW!) (17s)
+     CARD 17: BUSIEST DAY — SAT, DEC 19 (7 LINKS, SLOW!) (17s)
      ========================================================= */
   .c12 { background: #120d22; }
   .bd-sender {
     display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
     background: rgba(198,255,0,0.14); border: 1.5px solid var(--volt);
-    padding: 4px 10px 4px 5px; border-radius: 999px; width: fit-content;
-    font-family: var(--mono); font-size: 9.5px; font-weight: 900; color: var(--volt);
+    padding: 5px 11px 5px 6px; border-radius: 999px; width: fit-content;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 900; color: var(--volt);
   }
-  .bd-sender img { width: 22px; height: 22px; border: 1.5px solid var(--volt); }
+  .bd-sender img { width: 24px; height: 24px; border: 1.5px solid var(--volt); }
   .bd-list { display: flex; flex-direction: column; gap: 6.5px; margin-top: 10px; }
   .bd-row {
     background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 13px; padding: 7.5px 10px; display: flex; gap: 8px; align-items: center;
+    border-radius: 13px; padding: 8px 10px; display: flex; gap: 8px; align-items: center;
     opacity: 0; transform: translateY(16px) scale(0.97); will-change: transform, opacity;
   }
   .bd-row.dup { background: rgba(198,255,0,0.14); border-color: var(--volt); }
   .bd-row.priv { opacity: 0.78; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); }
-  .bd-time { font-family: var(--mono); font-size: 8.6px; font-weight: 900; color: var(--volt); min-width: 50px; flex-shrink: 0; }
+  .bd-time { font-family: var(--mono); font-size: 9.8px; font-weight: 900; color: var(--volt); min-width: 56px; flex-shrink: 0; }
   .bd-info { flex: 1; min-width: 0; }
-  .bd-info strong { display: block; font-size: 11px; font-weight: 800; line-height: 1.2; }
-  .bd-info span { font-family: var(--mono); font-size: 8px; color: rgba(255,255,255,0.72); display: block; margin-top: 1px; }
-  .bd-badge { font-family: var(--mono); font-size: 7.4px; font-weight: 900; padding: 2px 5.5px; border-radius: 5px; background: var(--volt); color: var(--ink); flex-shrink: 0; }
+  .bd-info strong { display: block; font-size: 12.2px; font-weight: 800; line-height: 1.2; }
+  .bd-info span { font-family: var(--mono); font-size: 9px; color: rgba(255,255,255,0.75); display: block; margin-top: 1px; }
+  .bd-badge { font-family: var(--mono); font-size: 8.2px; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: var(--volt); color: var(--ink); flex-shrink: 0; }
   .bd-badge.pink { background: #f472b6; color: #0d0d13; }
-  .bd-foot { margin-top: 9px; font-family: var(--mono); font-size: 9px; color: rgba(255,255,255,0.76); text-align: center; opacity: 0; }
+  .bd-foot { margin-top: 9px; font-family: var(--mono); font-size: 10.2px; color: rgba(255,255,255,0.82); text-align: center; opacity: 0; }
 
   /* =========================================================
-     CARD 17: FINALE + BIG BONUS ARCADE + SHARE BUTTON (11s)
+     CARD 18: FINALE + BIG BONUS ARCADE + SHARE & REPLAY BUTTONS (11s)
      ========================================================= */
   .c13 {
     background: radial-gradient(circle at 50% 24%, #254bff 0%, #1e1b4b 52%, #07070f 100%);
-    align-items: center; text-align: center; padding-top: 52px; padding-bottom: 24px;
+    align-items: center; text-align: center; padding-top: 62px; padding-bottom: 24px;
   }
   .fin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 246px; margin: 10px auto 12px; }
   .fin-grid img { width: 58px; height: 58px; margin: 0 auto; border: 2.5px solid var(--volt); animation: bob 2.1s ease-in-out infinite alternate; animation-delay: var(--bd, 0s); }
   @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px) scale(1.04); } }
   .bonus-arcade {
-    position: relative; z-index: 62; width: 100%; max-width: 344px;
+    position: relative; z-index: 62; width: 100%; max-width: 348px;
     border-radius: 24px; padding: 3px;
     background: linear-gradient(135deg, #c6ff00, #00e5ff, #ff3b6b, #fde047, #c6ff00);
     background-size: 300% 300%;
@@ -749,29 +744,33 @@
   .bonus-pill {
     display: inline-flex; align-items: center; gap: 5px;
     background: #ff3b6b; color: #fff; border-radius: 999px;
-    padding: 3.5px 11px; font-family: var(--mono); font-size: 9px; font-weight: 900;
-    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; font-family: var(--mono); font-size: 10px; font-weight: 900;
+    letter-spacing: 0.08em; text-transform: uppercase;
   }
   .bonus-icons { font-size: 26px; letter-spacing: 6px; line-height: 1.1; margin-top: 2px; }
-  .bonus-inner h3 { font-size: 21px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; color: #fff; }
-  .bonus-inner p { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.8); line-height: 1.25; }
+  .bonus-inner h3 { font-size: 23px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; color: #fff; }
+  .bonus-inner p { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.86); line-height: 1.25; }
   .bonus-cta {
-    margin-top: 4px; width: 100%; background: var(--volt); color: var(--ink);
-    border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: 900;
+    margin-top: 5px; width: 100%; background: var(--volt); color: var(--ink);
+    border-radius: 15px; padding: 13px 16px; font-size: 16.5px; font-weight: 900;
     letter-spacing: -0.02em; box-shadow: 0 6px 18px rgba(198,255,0,0.38);
   }
-  .fin-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; position: relative; z-index: 62; flex-wrap: wrap; }
+  .fin-actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; position: relative; z-index: 62; width: 100%; max-width: 348px; }
   .share-btn {
-    border: 2px solid var(--cyan); background: rgba(0,229,255,0.16); color: #fff;
-    border-radius: 999px; padding: 8px 16px; font-family: var(--mono); font-size: 10.5px; font-weight: 900;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    flex: 1.2; min-height: 50px;
+    border: 2.5px solid var(--cyan); background: rgba(0,229,255,0.22); color: #fff;
+    border-radius: 999px; padding: 12px 14px; font-family: var(--mono); font-size: 13.5px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 8px 20px rgba(0,229,255,0.22);
   }
   .share-btn:active { transform: scale(0.95); }
   .replay-btn {
-    border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff;
-    border-radius: 999px; padding: 8px 15px; font-family: var(--mono); font-size: 10.5px; font-weight: 800;
-    cursor: pointer;
+    flex: 1; min-height: 50px;
+    border: 2px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.16); color: #fff;
+    border-radius: 999px; padding: 12px 14px; font-family: var(--mono); font-size: 13.5px; font-weight: 900;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
+  .replay-btn:active { transform: scale(0.95); }
   #shareToast {
     position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(12px);
     background: var(--volt); color: var(--ink); font-family: var(--mono); font-size: 10.5px; font-weight: 900;
@@ -813,9 +812,9 @@
   .orb-node strong { display: block; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-top: 2px; }
   .orb-node small { font-family: var(--mono); font-weight: 900; opacity: 0.9; margin-top: 2px; }
   .orb-foot {
-    font-family: var(--mono); font-size: 9.2px; font-weight: 800;
-    color: rgba(255,255,255,0.78); background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 5px 12px;
+    font-family: var(--mono); font-size: 10.8px; font-weight: 800;
+    color: rgba(255,255,255,0.88); background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 13px;
   }
 
   /* =========================================================
@@ -824,27 +823,27 @@
   .cwpm { background: linear-gradient(160deg, #ff3b6b 0%, #be123c 55%, #2a0613 100%); }
   .wpm-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .wpm-row {
-    background: rgba(18,4,10,0.52); border: 1.5px solid rgba(255,255,255,0.2);
-    border-radius: 16px; padding: 9px 11px; display: flex; align-items: center; gap: 10px;
+    background: rgba(18,4,10,0.52); border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 17px; padding: 10px 12px; display: flex; align-items: center; gap: 11px;
   }
   .wpm-row.top { background: var(--volt); color: var(--ink); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-  .wpm-row img { width: 40px; height: 40px; border: 2px solid #fff; flex-shrink: 0; }
+  .wpm-row img { width: 46px; height: 46px; border: 2px solid #fff; flex-shrink: 0; }
   .wpm-row.top img { border-color: var(--ink); }
   .wpm-body { flex: 1; min-width: 0; }
-  .wpm-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .wpm-head strong { font-size: 13px; font-weight: 900; }
-  .wpm-head b { font-family: var(--mono); font-size: 13.5px; font-weight: 900; }
-  .wpm-track { height: 11px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
+  .wpm-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .wpm-head strong { font-size: 15.5px; font-weight: 900; }
+  .wpm-head b { font-family: var(--mono); font-size: 16.5px; font-weight: 900; }
+  .wpm-track { height: 13px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
   .wpm-row.top .wpm-track { background: rgba(13,13,19,0.18); }
   .wpm-fill { height: 100%; width: 0%; border-radius: 99px; background: #fff; }
   .wpm-row.top .wpm-fill { background: var(--ink); }
-  .wpm-sub { font-family: var(--mono); font-size: 8.3px; opacity: 0.82; margin-top: 3px; }
-  .wpm-foot { margin-top: 11px; text-align: center; font-family: var(--mono); font-size: 9.5px; font-weight: 800; color: rgba(255,255,255,0.88); }
+  .wpm-sub { font-family: var(--mono); font-size: 10px; opacity: 0.88; margin-top: 4px; }
+  .wpm-foot { margin-top: 12px; text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.92); }
 
   /* =========================================================
      CARD 7: SHERRY — 3D FLIP INTRO + ROTATING ? MARKS (33s)
      ========================================================= */
-  .cq { background: #fff8e7; color: var(--ink); justify-content: flex-start; padding-top: 58px; padding-bottom: 22px; }
+  .cq { background: #fff8e7; color: var(--ink); justify-content: flex-start; padding-top: 66px; padding-bottom: 22px; }
   .cq-intro {
     position: absolute; inset: 0; z-index: 25;
     background: radial-gradient(circle at 50% 34%, #fde047 0%, #f59e0b 55%, #b45309 100%);
@@ -872,12 +871,12 @@
   .cq-intro h2 { font-size: clamp(31px, 8.8vw, 42px); font-weight: 900; line-height: 0.96; letter-spacing: -0.045em; margin-top: 8px; }
   .cq-intro-sub {
     margin-top: 10px; background: var(--ink); color: var(--volt);
-    font-family: var(--mono); font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 900; letter-spacing: 0.06em;
     padding: 6px 13px; border-radius: 999px; text-transform: uppercase;
   }
-  .cq-intro p { margin-top: 10px; font-size: 13px; font-weight: 800; color: #3f2d06; max-width: 280px; }
+  .cq-intro p { margin-top: 10px; font-size: 14.5px; font-weight: 800; color: #3f2d06; max-width: 290px; }
   .cq-head { display: flex; align-items: center; gap: 11px; margin-bottom: 9px; flex-shrink: 0; }
-  .cq-head img { width: 48px; height: 48px; border: 2.5px solid var(--ink); flex-shrink: 0; }
+  .cq-head img { width: 52px; height: 52px; border: 2.5px solid var(--ink); flex-shrink: 0; }
   .cq-viewport {
     position: relative; flex: 1; min-height: 0; overflow: hidden;
     border: 2.5px solid var(--ink); border-radius: 20px; background: #fff;
@@ -892,16 +891,16 @@
   .q-pill {
     display: flex; align-items: baseline; gap: 8px;
     background: #fef3c7; border: 1.5px solid var(--ink); border-radius: 15px 15px 15px 5px;
-    padding: 9px 11px; font-size: 13.6px; font-weight: 750; line-height: 1.28;
+    padding: 10px 12px; font-size: 15px; font-weight: 800; line-height: 1.28;
     opacity: 0; transform: translateY(14px) scale(0.96); will-change: transform, opacity;
   }
   .q-pill:nth-child(even) { background: #ecfeff; }
   .q-pill .qn {
-    font-family: var(--mono); font-size: 9.5px; font-weight: 900;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 900;
     background: var(--ink); color: var(--volt); padding: 2px 6px; border-radius: 5px; flex-shrink: 0;
   }
-  .q-pill .qd { font-family: var(--mono); font-size: 9px; color: #52525b; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
-  .cq-foot { text-align: center; font-family: var(--mono); font-size: 9px; font-weight: 800; color: #52525b; margin-top: 8px; flex-shrink: 0; }
+  .q-pill .qd { font-family: var(--mono); font-size: 10px; color: #52525b; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .cq-foot { text-align: center; font-family: var(--mono); font-size: 10px; font-weight: 800; color: #52525b; margin-top: 8px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -911,7 +910,7 @@
   <div id="progressWrap"></div>
 
   <div id="topHud">
-    <div class="hud-brand"><span class="hud-dot"></span><span>2026 WRAPPED</span></div>
+    <div class="hud-brand"><span class="hud-dot"></span><span>2026<span class="hb-word"> WRAPPED</span></span></div>
     <div class="hud-actions">
       <button class="hud-btn hud-shot" id="shotBtn" type="button" aria-label="Save screenshot of this card" title="Screenshot card">📸</button>
       <button class="hud-btn" id="pauseBtn" type="button">❚❚</button>
@@ -1011,7 +1010,6 @@
     <section class="card c2" data-dur="11000" data-light="1" data-ambient="#d4c7a9">
       <div class="kicker ink pop" style="--d:0.04s">Act I · The Leaderboard</div>
       <h2 class="h-lg pop" style="--d:0.08s">Who Carried<br>the Chat?</h2>
-      <p class="c2-sub pop" style="--d:0.12s">Counting up from #6 to #1...</p>
       <div class="c2-legend pop" style="--d:0.16s">
         <span class="leg-dot"><i style="background:var(--ink)"></i>Text</span>
         <span class="leg-dot"><i style="background:var(--cobalt)"></i>Photos/Vids</span>
@@ -1026,7 +1024,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="53.7"></div><div class="lb-seg med" data-w="8.5"></div><div class="lb-seg lnk" data-w="37.8"></div>
             </div>
-            <div class="lb-meta">333 texts · 53 media · 234 links (we'll get to this...)</div>
           </div>
         </div>
         <div class="lb-card" style="--rd:4.5s" data-bstart="4700" data-bdur="1700">
@@ -1036,7 +1033,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="53.7"></div><div class="lb-seg med" data-w="7.1"></div><div class="lb-seg lnk" data-w="3.1"></div>
             </div>
-            <div class="lb-meta">333 texts · 44 media (12 vids) · 19 links</div>
           </div>
         </div>
         <div class="lb-card" style="--rd:3.4s" data-bstart="3600" data-bdur="1600">
@@ -1046,7 +1042,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="33.9"></div><div class="lb-seg med" data-w="7.1"></div><div class="lb-seg lnk" data-w="2.7"></div>
             </div>
-            <div class="lb-meta">210 texts · 44 media · 17 links</div>
           </div>
         </div>
         <div class="lb-card" style="--rd:2.3s" data-bstart="2500" data-bdur="1400">
@@ -1056,7 +1051,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="27.1"></div><div class="lb-seg med" data-w="3.1"></div><div class="lb-seg lnk" data-w="0.8"></div>
             </div>
-            <div class="lb-meta">168 texts · 19 media · only 4 links all year!</div>
           </div>
         </div>
         <div class="lb-card" style="--rd:1.25s" data-bstart="1450" data-bdur="1300">
@@ -1066,7 +1060,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="15.2"></div><div class="lb-seg med" data-w="1.8"></div><div class="lb-seg lnk" data-w="1.4"></div>
             </div>
-            <div class="lb-meta">Tied top reactor · quality over quantity</div>
           </div>
         </div>
         <div class="lb-card" style="--rd:0.25s" data-bstart="450" data-bdur="1100">
@@ -1076,7 +1069,6 @@
             <div class="lb-stack">
               <div class="lb-seg txt" data-w="3.2"></div><div class="lb-seg med" data-w="1.3"></div>
             </div>
-            <div class="lb-meta">15 texts · 6 photos · 19 reactions gave!</div>
           </div>
         </div>
       </div>
@@ -1148,36 +1140,22 @@
           <div class="mosaic-head">
             <img class="av" data-asset="april" alt="April">
             <div>
-              <span style="display:inline-block;font-family:var(--mono);font-size:8.5px;font-weight:900;letter-spacing:0.08em;background:var(--volt);color:var(--ink);padding:2px 6px;border-radius:4px;margin-bottom:3px;text-transform:uppercase;">Top Giver · Sent These</span>
+              <span style="display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:0.06em;background:var(--volt);color:var(--ink);padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Giver · Sent These</span>
               <strong>April Gave <span class="count" data-to="19" data-start="250" data-dur="3800">0</span> Reactions</strong>
-              <small>Tied #1 giver (w/ Colin) · #1 emoji variety</small>
             </div>
           </div>
           <div class="mosaic-cloud" id="aprilCloud"></div>
-          <div class="em-badge">
-            <span class="em-chip">❤️ 10</span>
-            <span class="em-chip">🎉 4 (all for Candice!)</span>
-            <span class="em-chip">😂 3</span>
-            <span class="em-chip">👏 1</span>
-            <span class="em-chip">🥕 1</span>
-          </div>
         </div>
 
         <div class="mosaic-box" id="candiceBox">
           <div class="mosaic-head candice">
             <img class="av" data-asset="candice" alt="Candice">
             <div>
-              <span style="display:inline-block;font-family:var(--mono);font-size:8.5px;font-weight:900;letter-spacing:0.08em;background:var(--coral);color:#fff;padding:2px 6px;border-radius:4px;margin-bottom:3px;text-transform:uppercase;">Top Recipient · Got These</span>
+              <span style="display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:0.06em;background:var(--coral);color:#fff;padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Recipient · Got These</span>
               <strong>Candice Received <span class="count" data-to="38" data-start="5300" data-dur="4400">0</span> Reactions</strong>
-              <small>61% of every reaction sent in the chat</small>
             </div>
           </div>
           <div class="mosaic-cloud" id="candiceCloud"></div>
-          <div class="em-badge">
-            <span class="em-chip">❤️ 15</span><span class="em-chip">👍 11</span><span class="em-chip">🎉 4</span>
-            <span class="em-chip">😂 3</span><span class="em-chip">💕 2</span><span class="em-chip">🥕 1</span>
-            <span class="em-chip">🛹 1</span><span class="em-chip">➕ 1</span>
-          </div>
         </div>
       </div>
     </section>
@@ -2020,6 +1998,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     const active = cards[i]; void active.offsetWidth; active.classList.add('active');
     fills.forEach((f, k) => { f.seg.classList.toggle('done', k < i); f.fill.style.width = k < i ? '100%' : '0%'; });
     stage.classList.toggle('light-card', active.dataset.light === '1');
+    stage.classList.toggle('on-finale', i === cards.length - 1);
     document.documentElement.style.setProperty('--ambient', active.dataset.ambient || '#1d4ed8');
     cardCounter.textContent = `${i + 1}/${cards.length}`;
     if (i === 0) updateCard1(0);
