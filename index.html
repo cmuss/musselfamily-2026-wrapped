@@ -113,15 +113,42 @@
     position: absolute; bottom: max(18px, env(safe-area-inset-bottom, 18px)); left: 50%;
     transform: translateX(-50%) translateY(14px); z-index: 82;
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 18px; border-radius: 999px;
-    border: 2px solid var(--volt); background: rgba(8,10,14,0.92); color: #fff;
-    font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.02em;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 18px rgba(198,255,0,0.28);
+    padding: 12px 20px; border-radius: 999px;
+    border: 2px solid var(--volt); background: rgba(8,10,14,0.94); color: #fff;
+    font-family: var(--mono); font-size: 13px; font-weight: 900; letter-spacing: 0.02em;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 20px rgba(198,255,0,0.34);
     cursor: pointer; white-space: nowrap;
     opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
   }
   #soundPrompt.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
   #soundPrompt:active { transform: translateX(-50%) scale(0.95); }
+
+  #c1SoundCta {
+    position: absolute; bottom: max(40px, calc(env(safe-area-inset-bottom, 18px) + 22px)); left: 50%;
+    transform: translateX(-50%) translateY(12px); z-index: 83;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 52px; padding: 12px 26px; border-radius: 999px;
+    border: 2.5px solid var(--ink); background: var(--volt); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; font-weight: 900; letter-spacing: -0.01em;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 26px rgba(198,255,0,0.55);
+    cursor: pointer; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+  }
+  #c1SoundCta svg { width: 20px; height: 20px; flex-shrink: 0; display: block; }
+  #c1SoundCta .cs-off-icon { display: none; }
+  #c1SoundCta.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); animation: ctaPulse 1.8s ease-in-out infinite; }
+  #c1SoundCta.is-on {
+    background: rgba(8,12,10,0.82); color: var(--volt); border: 2px solid rgba(198,255,0,0.65);
+    font-family: var(--mono); font-size: 12.5px; min-height: 40px; padding: 8px 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); animation: none;
+  }
+  #c1SoundCta.is-muted .cs-on-icon { display: none; }
+  #c1SoundCta.is-muted .cs-off-icon { display: block; }
+  #c1SoundCta:active { transform: translateX(-50%) scale(0.95); }
+  @keyframes ctaPulse {
+    0%, 100% { box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 18px rgba(198,255,0,0.45); }
+    50% { box-shadow: 0 14px 38px rgba(0,0,0,0.55), 0 0 38px rgba(198,255,0,0.92); }
+  }
 
   #restoreUiBtn {
     position: absolute; top: 14px; right: 14px; z-index: 85; opacity: 0; pointer-events: none;
@@ -132,16 +159,19 @@
   #stage.clean-ui #progressWrap,
   #stage.clean-ui #topHud,
   #stage.clean-ui #soundPrompt,
+  #stage.clean-ui #c1SoundCta,
   #stage.clean-ui .clean-hide { opacity: 0 !important; pointer-events: none !important; }
   #stage.clean-ui #restoreUiBtn { opacity: 0.25; pointer-events: auto; }
   #stage.clean-ui #restoreUiBtn:hover { opacity: 0.92; }
   #stage.export-mode #restoreUiBtn,
-  #stage.export-mode #soundPrompt { display: none !important; }
+  #stage.export-mode #soundPrompt,
+  #stage.export-mode #c1SoundCta { display: none !important; }
   #stage.paused * { animation-play-state: paused !important; }
   #stage.capturing { border-radius: 0 !important; }
   #stage.capturing #progressWrap,
   #stage.capturing #topHud,
   #stage.capturing #soundPrompt,
+  #stage.capturing #c1SoundCta,
   #stage.capturing #restoreUiBtn,
   #stage.capturing #shareToast,
   #stage.capturing #shotFlash,
@@ -230,7 +260,7 @@
   .card {
     position: absolute; inset: 0;
     display: flex; flex-direction: column; justify-content: center;
-    padding: 66px 18px 26px; overflow: hidden;
+    padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 16px 22px; overflow: hidden;
     opacity: 0; pointer-events: none;
     transform: translateX(24px) scale(0.985);
     transition: opacity 0.34s ease, transform 0.46s var(--snap);
@@ -243,9 +273,9 @@
   /* Shared Typography */
   .kicker {
     display: inline-flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 800;
-    letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 999px; width: fit-content; margin-bottom: 8px;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4.5px 11px; border-radius: 999px; width: fit-content; margin-bottom: 7px;
   }
   .kicker.dark { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
   .kicker.ink { background: var(--ink); color: var(--volt); }
@@ -327,11 +357,11 @@
     background: var(--volt); color: var(--ink); font-family: var(--mono);
     font-size: 16px; font-weight: 900; letter-spacing: 0.14em;
   }
-  .c1-intro-sub { margin-top: 16px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.82); }
-  .c1-intro-pills { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; justify-content: center; }
+  .c1-intro-sub { margin-top: 14px; font-size: 14.5px; font-weight: 700; color: rgba(255,255,255,0.88); line-height: 1.3; }
+  .c1-intro-pills { display: flex; gap: 6px; margin-top: 12px; margin-bottom: 58px; flex-wrap: wrap; justify-content: center; }
   .c1-intro-pills span {
-    font-family: var(--mono); font-size: 9.5px; font-weight: 800; padding: 4px 9px;
-    border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+    font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 5px 10px;
+    border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
   }
   .c1.phase-intro .c1-rail,
   .c1.phase-intro .c1-spot,
@@ -364,9 +394,9 @@
   .spot-role {
     margin-top: 10px; padding: 6px 14px; border-radius: 999px;
     background: var(--rc, var(--volt)); color: #0b0b12;
-    font-family: var(--mono); font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
   }
-  .spot-mini { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.82); }
+  .spot-mini { margin-top: 9px; font-size: 14.5px; font-weight: 700; color: rgba(255,255,255,0.88); }
   .spot-anim { animation: spotPop 0.48s var(--spring) forwards; }
   @keyframes spotPop { 0% { opacity: 0; transform: scale(0.55) translateY(28px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
   .c1-final { display: none; width: 100%; flex-direction: column; align-items: center; }
@@ -374,17 +404,17 @@
   .c1-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 310px; margin: 14px 0 14px; }
   .c1-b-item { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
   .c1-b-item img { width: 58px; height: 58px; border: 2.5px solid var(--volt); }
-  .c1-b-item span { font-size: 10px; font-weight: 800; }
+  .c1-b-item span { font-size: 12px; font-weight: 800; }
   .c1-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
   .c1-stat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 18px; padding: 12px 10px; }
   .c1-stat strong { display: block; font-size: 32px; font-weight: 900; line-height: 0.95; color: var(--volt); letter-spacing: -0.04em; }
-  .c1-stat span { font-family: var(--mono); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255,255,255,0.85); }
+  .c1-stat span { font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: rgba(255,255,255,0.88); }
 
   /* =========================================================
      CARD 2: LEADERBOARD — BOTTOM-TO-TOP SLOW REVEAL (11s)
      ========================================================= */
   .c2 { background: var(--cream); color: var(--ink); }
-  .c2-legend { display: flex; gap: 13px; margin: 12px 0 11px; font-family: var(--mono); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .c2-legend { display: flex; gap: 13px; margin: 12px 0 11px; font-family: var(--mono); font-size: 11.5px; font-weight: 800; text-transform: uppercase; }
   .leg-dot { display: inline-flex; align-items: center; gap: 5px; }
   .leg-dot i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
   .lb-list { display: flex; flex-direction: column; gap: 11px; }
@@ -399,8 +429,8 @@
   .lb-card img { width: 52px; height: 52px; border: 2.5px solid var(--ink); flex-shrink: 0; }
   .lb-body { flex: 1; min-width: 0; }
   .lb-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 6px; }
-  .lb-name { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
-  .lb-tag { font-family: var(--mono); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--ink); color: var(--volt); margin-left: 5px; vertical-align: middle; }
+  .lb-name { font-size: 17.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .lb-tag { font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: var(--ink); color: var(--volt); margin-left: 5px; vertical-align: middle; }
   .lb-tag.pink { background: var(--coral); color: #fff; }
   .lb-num { font-family: var(--mono); font-size: 17px; font-weight: 900; }
   .lb-stack { height: 16px; border-radius: 99px; background: #e8e3d9; overflow: hidden; display: flex; }
@@ -456,48 +486,48 @@
   /* =========================================================
      CARD 6: REAL TOP TOPICS OF 2026 (17.5s)
      ========================================================= */
-  .c5 { background: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #090d16 100%); }
-  .tp-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .c5 { background: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #090d16 100%); padding-bottom: 14px; }
+  .tp-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
   .tp-row {
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 15px; padding: 8.5px 12px;
+    border-radius: 14px; padding: 6.5px 11px;
   }
-  .tp-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
-  .tp-top strong { font-size: 15px; font-weight: 900; }
+  .tp-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+  .tp-top strong { font-size: 14.5px; font-weight: 900; }
   .tp-top span { font-family: var(--mono); font-size: 13px; font-weight: 900; color: var(--volt); }
-  .tp-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .tp-track { height: 10px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .tp-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--volt)); }
-  .tp-sub { font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.78); margin-top: 3px; }
+  .tp-sub { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.82); margin-top: 2.5px; line-height: 1.22; }
   .tp-foot {
-    margin-top: 9px; text-align: center; font-family: var(--mono); font-size: 10px;
+    margin-top: 9px; text-align: center; font-family: var(--mono); font-size: 11px;
     color: rgba(255,255,255,0.78); background: rgba(255,255,255,0.07); padding: 7px 10px; border-radius: 10px;
   }
 
   /* =========================================================
      CARD 8: CANDICE'S HOUSE — FULL 2026 TIMELINE (15s)
      ========================================================= */
-  .c6 { background: #ecfdf5; color: #052e16; align-items: center; text-align: center; }
-  .house-hero { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 11px; }
-  .house-hero img { width: 82px; height: 82px; border: 3.5px solid #052e16; box-shadow: 0 10px 22px rgba(5,46,22,0.22); }
-  .house-emoji { font-size: 50px; line-height: 1; }
-  .h-timeline { width: 100%; display: flex; flex-direction: column; gap: 7px; text-align: left; }
+  .c6 { background: #ecfdf5; color: #052e16; align-items: center; text-align: center; justify-content: flex-start; padding-bottom: 14px; }
+  .house-hero { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 5px 0 8px; }
+  .house-hero img { width: 64px; height: 64px; border: 3px solid #052e16; box-shadow: 0 8px 18px rgba(5,46,22,0.22); }
+  .house-emoji { font-size: 38px; line-height: 1; }
+  .h-timeline { width: 100%; display: flex; flex-direction: column; gap: 5px; text-align: left; }
   .ht-item {
-    background: #fff; border: 2px solid #052e16; border-radius: 14px; padding: 7.5px 11px;
+    background: #fff; border: 2px solid #052e16; border-radius: 13px; padding: 5.5px 10px;
     box-shadow: 3px 3px 0 #052e16; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .ht-item.early { background: #f0fdf4; border-style: dashed; }
   .ht-item.big { background: var(--volt); }
   .ht-item strong { display: block; font-size: 13.5px; font-weight: 900; line-height: 1.15; }
-  .ht-item em { display: block; font-style: normal; font-size: 10.8px; font-weight: 700; color: #166534; margin-top: 2px; line-height: 1.2; }
-  .ht-item small { font-family: var(--mono); font-size: 9px; color: #166534; font-weight: 900; letter-spacing: 0.03em; }
+  .ht-item em { display: block; font-style: normal; font-size: 11px; font-weight: 700; color: #166534; margin-top: 1.5px; line-height: 1.18; }
+  .ht-item small { font-family: var(--mono); font-size: 9.8px; color: #166534; font-weight: 900; letter-spacing: 0.03em; }
   .ht-item .ht-ic { font-size: 20px; flex-shrink: 0; }
-  .ht-thumb { width: 78px; height: 42px; object-fit: cover; border-radius: 8px; border: 1.5px solid #052e16; flex-shrink: 0; }
-  .c6-foot { margin-top: 9px; font-size: 12px; font-weight: 800; color: #166534; }
+  .ht-thumb { width: 68px; height: 37px; object-fit: cover; border-radius: 7px; border: 1.5px solid #052e16; flex-shrink: 0; }
+  .c6-foot { margin-top: 6px; font-size: 12.2px; font-weight: 800; color: #166534; }
 
   /* =========================================================
      CARD 9: ACT II — LEAD-IN -> 82.7% -> LOGOS -> ANIMATED ZUCK (21s)
      ========================================================= */
-  .c7 { background: var(--obs); padding: 54px 14px 24px; align-items: center; }
+  .c7 { background: var(--obs); padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 14px 20px; align-items: center; }
   .c7-lead {
     position: absolute; inset: 0; z-index: 30;
     background: radial-gradient(circle at 50% 42%, #dc2626 0%, #450a0a 52%, #08080c 100%);
@@ -524,7 +554,7 @@
   .c7-stage-a {
     position: absolute; inset: 0; z-index: 25; background: radial-gradient(circle at 50% 24%, #7f1d1d 0%, #17080a 48%, var(--obs) 85%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 66px 18px 20px; text-align: center;
+    padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 18px 20px; text-align: center;
   }
   .c7.show-lead .c7-stage-a,
   .c7.show-zuck .c7-stage-a { display: none; }
@@ -548,7 +578,7 @@
   .l-tile.on { opacity: 1; transform: scale(1) translateY(0); }
   .l-tile.meta { border-color: var(--volt); background: rgba(198,255,0,0.1); }
   .l-tile svg { width: 28px; height: 28px; }
-  .l-tile span { font-family: var(--mono); font-size: 9px; font-weight: 800; }
+  .l-tile span { font-family: var(--mono); font-size: 10.5px; font-weight: 800; }
 
   /* Animated Zuck caricature takeover + Meta ownership badges */
   .zuck-wrap {
@@ -573,23 +603,23 @@
     opacity: 0; will-change: transform, opacity; z-index: 4;
   }
   .zm-badge svg { width: 26px; height: 26px; }
-  .zm-badge span { font-family: var(--mono); font-size: 7.5px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; }
+  .zm-badge span { font-family: var(--mono); font-size: 9px; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 0.02em; }
   .zuck-owns {
     display: inline-flex; align-items: center; gap: 5px; margin-top: 10px;
     background: var(--volt); color: var(--ink); border-radius: 999px; padding: 4px 12px;
-    font-family: var(--mono); font-size: 9.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase;
+    font-family: var(--mono); font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
   }
   .zuck-dollar {
     position: absolute; font-weight: 900; color: var(--volt); pointer-events: none;
     text-shadow: 0 4px 12px rgba(0,0,0,0.65); will-change: transform, opacity;
   }
   .zuck-wrap h3 { font-size: 29px; font-weight: 900; letter-spacing: -0.04em; margin-top: 10px; line-height: 1.02; }
-  .zuck-wrap p { font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--volt); margin-top: 7px; }
+  .zuck-wrap p { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--volt); margin-top: 7px; }
 
   /* =========================================================
      CARD 10: STANDALONE "NEVER NOT SCROLLING" 6-SCENE FLIPBOOK (19s)
      ========================================================= */
-  .cflip { background: var(--obs); padding: 54px 14px 24px; align-items: center; }
+  .cflip { background: var(--obs); padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 14px 20px; align-items: center; }
   .c7-flip-shell { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
   .flip-top { text-align: center; margin-bottom: 6px; width: 100%; }
   .flip-microbar { display: flex; gap: 4px; width: 100%; margin-bottom: 7px; }
@@ -608,8 +638,8 @@
     background: rgba(8,8,12,0.9); border: 1.5px solid var(--volt);
     backdrop-filter: blur(8px); border-radius: 13px; padding: 8px 11px;
   }
-  .flip-cap strong { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 900; color: var(--volt); }
-  .flip-cap span { font-size: 12px; font-weight: 700; color: #fff; }
+  .flip-cap strong { display: block; font-family: var(--mono); font-size: 13.5px; font-weight: 900; color: var(--volt); }
+  .flip-cap span { font-size: 13px; font-weight: 700; color: #fff; }
   .flip-dots { display: flex; gap: 8px; margin-top: 9px; align-items: center; }
   .fdot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.34); cursor: pointer; }
   .fdot.on { width: 26px; border-radius: 99px; background: var(--volt); }
@@ -633,7 +663,7 @@
   .pl-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
   .pl-fill { height: 100%; width: 0%; border-radius: 99px; background: var(--volt); }
   .pl-fill.dim { background: #64748b; }
-  .pl-sub { font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.78); margin-top: 4px; }
+  .pl-sub { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.82); margin-top: 4px; }
   .meta-callout {
     margin-top: 12px; border: 2px solid var(--volt); border-radius: 12px;
     padding: 9px 12px; text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 900; color: var(--volt);
@@ -681,13 +711,13 @@
   }
   .manic-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; will-change: transform; }
   .c10-manic h2 { position: relative; z-index: 2; font-size: clamp(24px, 7vw, 30px); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; color: #fff; }
-  .c10-manic p { position: relative; z-index: 2; font-family: var(--mono); font-size: 10.8px; font-weight: 800; color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; }
+  .c10-manic p { position: relative; z-index: 2; font-family: var(--mono); font-size: 11.5px; font-weight: 800; color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; }
   /* =========================================================
      CARD 15: STANDALONE "BUZZ! BUZZ! DING!" REACTION CARD (9s)
      ========================================================= */
   .cbuzz {
     background: radial-gradient(circle at 50% 42%, #7e22ce 0%, #1e1b4b 58%, #090614 100%);
-    align-items: center; text-align: center; padding: 62px 16px 22px; gap: 6px;
+    align-items: center; text-align: center; padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 16px 20px; gap: 6px;
   }
   .cbuzz h2 { font-size: clamp(24px, 7vw, 31px); font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: #fff; margin-bottom: 4px; }
   .buzz-frame {
@@ -696,8 +726,8 @@
     box-shadow: 0 22px 54px rgba(0,0,0,0.65), 0 0 26px rgba(198,255,0,0.22); will-change: transform;
   }
   .buzz-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
-  .buzz-cap { margin-top: 8px; font-size: 15.5px; font-weight: 900; line-height: 1.22; color: #fff; }
-  .buzz-cap span { display: block; margin-top: 3px; font-family: var(--mono); font-size: 10.8px; color: var(--volt); letter-spacing: 0.03em; }
+  .buzz-cap { margin-top: 8px; font-size: 16.5px; font-weight: 900; line-height: 1.22; color: #fff; }
+  .buzz-cap span { display: block; margin-top: 3px; font-family: var(--mono); font-size: 12px; color: var(--volt); letter-spacing: 0.02em; }
 
   /* =========================================================
      CARD 16: TIME-OF-DAY PLOT (ET) + EARLIEST / LATEST (16s)
@@ -716,11 +746,11 @@
   }
   .ext-card.late { border-left-color: var(--cyan); }
   .ext-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; gap: 6px; }
-  .ext-head strong { font-family: var(--mono); font-size: 11px; color: #ff9f6e; letter-spacing: 0.02em; }
+  .ext-head strong { font-family: var(--mono); font-size: 12px; color: #ff9f6e; letter-spacing: 0.02em; }
   .ext-card.late .ext-head strong { color: var(--cyan); }
   .ext-head b { font-family: var(--mono); font-size: 15px; color: var(--volt); white-space: nowrap; }
-  .ext-card p { font-size: 13px; font-weight: 700; line-height: 1.28; color: rgba(255,255,255,0.96); }
-  .ext-card small { display: block; font-family: var(--mono); font-size: 9.8px; color: rgba(255,255,255,0.74); margin-top: 4px; }
+  .ext-card p { font-size: 14px; font-weight: 700; line-height: 1.28; color: rgba(255,255,255,0.96); }
+  .ext-card small { display: block; font-family: var(--mono); font-size: 11.2px; color: rgba(255,255,255,0.8); margin-top: 4px; }
 
   /* =========================================================
      CARD 17: BUSIEST DAY — SAT, DEC 19 (7 LINKS, SLOW!) (17s)
@@ -730,31 +760,31 @@
     display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
     background: rgba(198,255,0,0.14); border: 1.5px solid var(--volt);
     padding: 5px 11px 5px 6px; border-radius: 999px; width: fit-content;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 900; color: var(--volt);
+    font-family: var(--mono); font-size: 11.5px; font-weight: 900; color: var(--volt);
   }
   .bd-sender img { width: 24px; height: 24px; border: 1.5px solid var(--volt); }
   .bd-list { display: flex; flex-direction: column; gap: 6.5px; margin-top: 10px; }
   .bd-row {
     background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 13px; padding: 8px 10px; display: flex; gap: 8px; align-items: center;
+    border-radius: 13px; padding: 7px 10px; display: flex; gap: 8px; align-items: center;
     opacity: 0; transform: translateY(16px) scale(0.97); will-change: transform, opacity;
   }
   .bd-row.dup { background: rgba(198,255,0,0.14); border-color: var(--volt); }
   .bd-row.priv { opacity: 0.78; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.16); }
-  .bd-time { font-family: var(--mono); font-size: 9.8px; font-weight: 900; color: var(--volt); min-width: 56px; flex-shrink: 0; }
+  .bd-time { font-family: var(--mono); font-size: 11px; font-weight: 900; color: var(--volt); min-width: 60px; flex-shrink: 0; }
   .bd-info { flex: 1; min-width: 0; }
-  .bd-info strong { display: block; font-size: 12.2px; font-weight: 800; line-height: 1.2; }
-  .bd-info span { font-family: var(--mono); font-size: 9px; color: rgba(255,255,255,0.75); display: block; margin-top: 1px; }
-  .bd-badge { font-family: var(--mono); font-size: 8.2px; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: var(--volt); color: var(--ink); flex-shrink: 0; }
+  .bd-info strong { display: block; font-size: 12.8px; font-weight: 800; line-height: 1.18; }
+  .bd-info span { font-family: var(--mono); font-size: 10.2px; color: rgba(255,255,255,0.8); display: block; margin-top: 1px; }
+  .bd-badge { font-family: var(--mono); font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 5px; background: var(--volt); color: var(--ink); flex-shrink: 0; }
   .bd-badge.pink { background: #f472b6; color: #0d0d13; }
-  .bd-foot { margin-top: 9px; font-family: var(--mono); font-size: 10.2px; color: rgba(255,255,255,0.82); text-align: center; opacity: 0; }
+  .bd-foot { margin-top: 8px; font-family: var(--mono); font-size: 11.2px; color: rgba(255,255,255,0.86); text-align: center; opacity: 0; }
 
   /* =========================================================
      CARD 18: FINALE + BIG BONUS ARCADE + SHARE & REPLAY BUTTONS (11s)
      ========================================================= */
   .c13 {
     background: radial-gradient(circle at 50% 24%, #254bff 0%, #1e1b4b 52%, #07070f 100%);
-    align-items: center; text-align: center; padding-top: 62px; padding-bottom: 24px;
+    align-items: center; text-align: center; padding-top: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px); padding-bottom: 20px;
   }
   .fin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 246px; margin: 10px auto 12px; }
   .fin-grid img { width: 58px; height: 58px; margin: 0 auto; border: 2.5px solid var(--volt); animation: bob 2.1s ease-in-out infinite alternate; animation-delay: var(--bd, 0s); }
@@ -778,7 +808,7 @@
   .bonus-pill {
     display: inline-flex; align-items: center; gap: 5px;
     background: #ff3b6b; color: #fff; border-radius: 999px;
-    padding: 4px 12px; font-family: var(--mono); font-size: 10px; font-weight: 900;
+    padding: 4.5px 13px; font-family: var(--mono); font-size: 11px; font-weight: 900;
     letter-spacing: 0.08em; text-transform: uppercase;
   }
   .pocket-marquee { display: block; width: 100%; margin: 4px 0 2px; }
@@ -878,7 +908,7 @@
      ========================================================= */
   .cstop {
     background: radial-gradient(circle at 50% 48%, #312e81 0%, #111827 52%, #05050a 100%);
-    align-items: center; text-align: center; padding: 56px 14px 24px;
+    align-items: center; text-align: center; padding: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px) 14px 20px;
   }
   .orb-arena {
     position: relative; width: 344px; height: 390px; margin: 10px auto 8px;
@@ -905,7 +935,7 @@
   .orb-node strong { display: block; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-top: 2px; }
   .orb-node small { font-family: var(--mono); font-weight: 900; opacity: 0.9; margin-top: 2px; }
   .orb-foot {
-    font-family: var(--mono); font-size: 10.8px; font-weight: 800;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800;
     color: rgba(255,255,255,0.88); background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 6px 13px;
   }
@@ -936,7 +966,7 @@
   /* =========================================================
      CARD 7: SHERRY — 3D FLIP INTRO + ROTATING ? MARKS (33s)
      ========================================================= */
-  .cq { background: #fff8e7; color: var(--ink); justify-content: flex-start; padding-top: 66px; padding-bottom: 22px; }
+  .cq { background: #fff8e7; color: var(--ink); justify-content: flex-start; padding-top: calc(max(10px, env(safe-area-inset-top, 10px)) + 64px); padding-bottom: 18px; }
   .cq-intro {
     position: absolute; inset: 0; z-index: 25;
     background: radial-gradient(circle at 50% 34%, #fde047 0%, #f59e0b 55%, #b45309 100%);
@@ -992,8 +1022,8 @@
     font-family: var(--mono); font-size: 10.5px; font-weight: 900;
     background: var(--ink); color: var(--volt); padding: 2px 6px; border-radius: 5px; flex-shrink: 0;
   }
-  .q-pill .qd { font-family: var(--mono); font-size: 10px; color: #52525b; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
-  .cq-foot { text-align: center; font-family: var(--mono); font-size: 10px; font-weight: 800; color: #52525b; margin-top: 8px; flex-shrink: 0; }
+  .q-pill .qd { font-family: var(--mono); font-size: 11.2px; color: #52525b; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .cq-foot { text-align: center; font-family: var(--mono); font-size: 11.2px; font-weight: 800; color: #52525b; margin-top: 7px; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -1012,7 +1042,8 @@
     </div>
   </div>
   <button id="restoreUiBtn" type="button">Show UI</button>
-  <button id="soundPrompt" type="button" aria-label="Turn on music">🔊 Tap to turn on music</button>
+  <button id="soundPrompt" type="button" aria-label="Turn on music">🔊 Tap for Sound</button>
+  <button id="c1SoundCta" type="button" aria-label="Play with sound"><svg class="cs-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg><svg class="cs-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg><span class="cs-label">Play with Sound</span></button>
   <div id="shareToast">Link copied!</div>
   <div id="shotFlash"></div>
   <div id="shotModal" role="dialog" aria-modal="true" aria-label="Card screenshot">
@@ -1228,7 +1259,7 @@
           <div class="mosaic-head">
             <img class="av" data-asset="april" alt="April">
             <div>
-              <span style="display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:0.06em;background:var(--volt);color:var(--ink);padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Giver · Sent These</span>
+              <span style="display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:900;letter-spacing:0.05em;background:var(--volt);color:var(--ink);padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Giver · Sent These</span>
               <strong>April Gave <span class="count" data-to="19" data-start="250" data-dur="3800">0</span> Reactions</strong>
             </div>
           </div>
@@ -1239,7 +1270,7 @@
           <div class="mosaic-head candice">
             <img class="av" data-asset="candice" alt="Candice">
             <div>
-              <span style="display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:900;letter-spacing:0.06em;background:var(--coral);color:#fff;padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Recipient · Got These</span>
+              <span style="display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:900;letter-spacing:0.05em;background:var(--coral);color:#fff;padding:3px 8px;border-radius:5px;margin-bottom:5px;text-transform:uppercase;">Top Recipient · Got These</span>
               <strong>Candice Received <span class="count" data-to="38" data-start="5300" data-dur="4400">0</span> Reactions</strong>
             </div>
           </div>
@@ -1755,8 +1786,10 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   function updateCard1(ms) {
     const isIntro = ms < 3200;
     const isFinal = ms >= 20000;
+    const wasIntro = c1Card.classList.contains('phase-intro');
     c1Card.classList.toggle('phase-intro', isIntro);
     c1Card.classList.toggle('phase-final', isFinal);
+    if (wasIntro !== isIntro && typeof syncAudioUI === 'function') syncAudioUI();
     if (isIntro) {
       activeSpot = -1;
       const logoPulse = 1 + Math.sin(ms / 340) * 0.045;
@@ -2077,6 +2110,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   ];
   const soundBtn = document.getElementById('soundBtn');
   const soundPrompt = document.getElementById('soundPrompt');
+  const c1SoundCta = document.getElementById('c1SoundCta');
   const TARGET_VOL = 0.72;
   const audioEls = [];
   const audioFadeTimers = [];
@@ -2170,12 +2204,21 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   function syncAudioUI() {
     if (!soundBtn) return;
     const on = soundEnabled && !audioBlocked;
+    const onC1Intro = idx === 0 && c1Card && c1Card.classList.contains('phase-intro');
     soundBtn.classList.toggle('muted', !on);
     soundBtn.setAttribute('aria-pressed', String(on));
     const wordEl = soundBtn.querySelector('.hs-word');
     if (wordEl) wordEl.textContent = on ? 'On' : 'Off';
+    if (c1SoundCta) {
+      const showCta = !EXPORT_MODE && onC1Intro && !paused && !holdPaused && !shotOpen;
+      c1SoundCta.classList.toggle('show', showCta);
+      c1SoundCta.classList.toggle('is-on', on);
+      c1SoundCta.classList.toggle('is-muted', !soundEnabled);
+      const lbl = c1SoundCta.querySelector('.cs-label');
+      if (lbl) lbl.textContent = on ? 'Sound On · Tap to Mute' : 'Tap to Play with Sound';
+    }
     if (soundPrompt) {
-      soundPrompt.classList.toggle('show', !EXPORT_MODE && soundEnabled && audioBlocked && !paused && !holdPaused && !shotOpen);
+      soundPrompt.classList.toggle('show', !EXPORT_MODE && !onC1Intro && soundEnabled && audioBlocked && !paused && !holdPaused && !shotOpen);
     }
   }
 
@@ -2298,6 +2341,15 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     soundEnabled = true;
     audioBlocked = false;
     syncAudioForState({ forceSeek: true, crossfadeMs: 200 });
+  });
+  if (c1SoundCta) c1SoundCta.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (soundEnabled && audioBlocked) {
+      audioBlocked = false;
+      syncAudioForState({ forceSeek: true, crossfadeMs: 200 });
+    } else {
+      toggleSound();
+    }
   });
 
   window.__WRAPPED_AUDIO = {
@@ -2595,7 +2647,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     window.addEventListener(ev, (e) => {
       if (shouldKeepAwake() && (!wakeLock || wakeLock.released)) syncWakeLock();
       if (soundEnabled && audioBlocked && shouldPlayAudio()) {
-        if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #pauseBtn, #shotBtn, #soundPrompt')) return;
+        if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #pauseBtn, #shotBtn, #soundPrompt, #c1SoundCta')) return;
         audioBlocked = false;
         syncAudioForState({ forceSeek: true, crossfadeMs: 220 });
       }
@@ -2793,7 +2845,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
         allowTaint: true,
         logging: false,
         backgroundColor: '#08080c',
-        ignoreElements: (el) => el.id === 'shotModal' || el.id === 'shotFlash' || el.id === 'shareToast' || el.id === 'soundPrompt' || el.id === 'topHud' || el.id === 'progressWrap' || el.id === 'restoreUiBtn' || el.id === 'grain',
+        ignoreElements: (el) => el.id === 'shotModal' || el.id === 'shotFlash' || el.id === 'shareToast' || el.id === 'soundPrompt' || el.id === 'c1SoundCta' || el.id === 'topHud' || el.id === 'progressWrap' || el.id === 'restoreUiBtn' || el.id === 'grain',
         onclone: (clonedDoc) => {
           const st = clonedDoc.createElement('style');
           st.textContent = '.card.active, .card.active * { animation: none !important; transition: none !important; }';
