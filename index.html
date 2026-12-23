@@ -73,34 +73,55 @@
   #stage.light-card .seg-fill { background: #0d0d13; }
   .seg.done .seg-fill { width: 100%; }
 
-  /* Top HUD (no music bar anywhere!) */
+  /* Top HUD */
   #topHud {
     position: absolute; top: calc(max(10px, env(safe-area-inset-top, 10px)) + 12px);
-    left: 11px; right: 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    left: 10px; right: 10px; display: flex; align-items: center; justify-content: space-between; gap: 5px;
     z-index: 70; transition: opacity 0.25s ease;
   }
   .hud-brand {
-    display: flex; align-items: center; gap: 6px;
-    font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em;
-    text-transform: uppercase; padding: 7px 11px; min-height: 34px; border-radius: 999px;
-    background: rgba(8,8,12,0.68); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,0.22);
-    color: #fff; white-space: nowrap;
+    display: flex; align-items: center; gap: 5px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 6px 10px; min-height: 36px; border-radius: 999px;
+    background: rgba(8,8,12,0.72); backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,0.22);
+    color: #fff; white-space: nowrap; flex-shrink: 0;
   }
+  .hud-brand .hb-word { display: none; }
   .hud-dot { width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 8px var(--volt); flex-shrink: 0; }
-  .hud-actions { display: flex; gap: 6px; align-items: center; }
+  .hud-actions { display: flex; gap: 5px; align-items: center; min-width: 0; }
   .hud-btn {
-    border: 1.5px solid rgba(255,255,255,0.28); background: rgba(8,8,12,0.72);
+    border: 1.5px solid rgba(255,255,255,0.28); background: rgba(8,8,12,0.74);
     backdrop-filter: blur(10px); color: #fff; border-radius: 999px;
-    min-height: 38px; padding: 7px 13px; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+    min-height: 36px; padding: 6px 11px; font-family: var(--mono); font-size: 11px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0;
   }
   .hud-btn:active { transform: scale(0.93); }
-  #pauseBtn { min-width: 50px; min-height: 40px; font-size: 16px; padding: 7px 14px; border-width: 2px; }
+  #pauseBtn { min-width: 44px; min-height: 38px; font-size: 15px; padding: 6px 11px; border-width: 2px; }
+  .hud-sound { gap: 5px; padding: 6px 10px; border-color: rgba(198,255,0,0.65); background: rgba(14,20,10,0.86); color: var(--volt); }
+  .hud-sound svg { width: 15px; height: 15px; flex-shrink: 0; display: block; }
+  .hud-sound .hs-off-icon { display: none; }
+  .hud-sound.muted { border-color: rgba(255,255,255,0.28); background: rgba(8,8,12,0.74); color: rgba(255,255,255,0.78); }
+  .hud-sound.muted .hs-on-icon { display: none; }
+  .hud-sound.muted .hs-off-icon { display: block; }
   .hud-counter {
-    font-family: var(--mono); font-size: 11.5px; font-weight: 900; min-height: 38px;
-    padding: 7px 11px; border-radius: 999px; display: inline-flex; align-items: center;
-    background: rgba(8,8,12,0.72); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; white-space: nowrap;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 900; min-height: 36px;
+    padding: 6px 9px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: rgba(8,8,12,0.74); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; white-space: nowrap; flex-shrink: 0;
   }
+
+  #soundPrompt {
+    position: absolute; bottom: max(18px, env(safe-area-inset-bottom, 18px)); left: 50%;
+    transform: translateX(-50%) translateY(14px); z-index: 82;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    border: 2px solid var(--volt); background: rgba(8,10,14,0.92); color: #fff;
+    font-family: var(--mono); font-size: 12px; font-weight: 900; letter-spacing: 0.02em;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 18px rgba(198,255,0,0.28);
+    cursor: pointer; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  #soundPrompt.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  #soundPrompt:active { transform: translateX(-50%) scale(0.95); }
 
   #restoreUiBtn {
     position: absolute; top: 14px; right: 14px; z-index: 85; opacity: 0; pointer-events: none;
@@ -110,14 +131,17 @@
   }
   #stage.clean-ui #progressWrap,
   #stage.clean-ui #topHud,
+  #stage.clean-ui #soundPrompt,
   #stage.clean-ui .clean-hide { opacity: 0 !important; pointer-events: none !important; }
   #stage.clean-ui #restoreUiBtn { opacity: 0.25; pointer-events: auto; }
   #stage.clean-ui #restoreUiBtn:hover { opacity: 0.92; }
-  #stage.export-mode #restoreUiBtn { display: none !important; }
+  #stage.export-mode #restoreUiBtn,
+  #stage.export-mode #soundPrompt { display: none !important; }
   #stage.paused * { animation-play-state: paused !important; }
   #stage.capturing { border-radius: 0 !important; }
   #stage.capturing #progressWrap,
   #stage.capturing #topHud,
+  #stage.capturing #soundPrompt,
   #stage.capturing #restoreUiBtn,
   #stage.capturing #shareToast,
   #stage.capturing #shotFlash,
@@ -125,17 +149,18 @@
   #stage.capturing .clean-hide { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #stage.capturing #grain { display: none !important; }
 
-  .hud-shot { padding: 7px 13px; font-size: 11.5px; line-height: 1; }
+  .hud-shot { padding: 6px 11px; font-size: 11px; line-height: 1; }
   .hud-shot:active { transform: scale(0.92); }
   .hud-shot:disabled { opacity: 0.55; cursor: wait; }
   @media (max-width: 400px) {
-    #topHud { left: 8px; right: 8px; }
-    .hud-brand { font-size: 10px; padding: 6px 9px; min-height: 36px; }
-    .hud-brand .hb-word { display: none; }
-    .hud-actions { gap: 5px; }
-    .hud-btn { font-size: 11px; padding: 6px 11px; min-height: 36px; }
-    #pauseBtn { min-width: 46px; min-height: 38px; font-size: 15px; padding: 6px 12px; }
-    .hud-counter { font-size: 10.5px; padding: 6px 9px; min-height: 36px; }
+    #topHud { left: 7px; right: 7px; gap: 4px; }
+    .hud-brand { font-size: 9.5px; padding: 6px 8px; min-height: 35px; gap: 4px; }
+    .hud-actions { gap: 4px; }
+    .hud-btn { font-size: 10.5px; padding: 6px 8px; min-height: 35px; }
+    .hud-sound { padding: 6px 9px; gap: 4px; }
+    .hud-shot { padding: 6px 9px; font-size: 10.5px; }
+    #pauseBtn { min-width: 40px; min-height: 36px; font-size: 14px; padding: 5px 10px; }
+    .hud-counter { font-size: 10px; padding: 6px 8px; min-height: 35px; }
   }
 
   #shotFlash {
@@ -980,12 +1005,14 @@
   <div id="topHud">
     <div class="hud-brand"><span class="hud-dot"></span><span>2026<span class="hb-word"> WRAPPED</span></span></div>
     <div class="hud-actions">
+      <button class="hud-btn hud-sound" id="soundBtn" type="button" aria-label="Mute or unmute music" aria-pressed="true"><svg class="hs-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg><svg class="hs-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg><span class="hs-word">On</span></button>
       <button class="hud-btn hud-shot" id="shotBtn" type="button" aria-label="Screenshot this card">Screenshot</button>
       <button class="hud-btn" id="pauseBtn" type="button" aria-label="Pause or resume">❚❚</button>
       <span class="hud-counter" id="cardCounter">1/17</span>
     </div>
   </div>
   <button id="restoreUiBtn" type="button">Show UI</button>
+  <button id="soundPrompt" type="button" aria-label="Turn on music">🔊 Tap to turn on music</button>
   <div id="shareToast">Link copied!</div>
   <div id="shotFlash"></div>
   <div id="shotModal" role="dialog" aria-modal="true" aria-label="Card screenshot">
@@ -2039,7 +2066,264 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     });
   }
 
-  function applyCard(i, dir = 1) {
+  // --- Section-synced 6-track soundtrack (hosted alongside index.html as audio/01.mp3..06.mp3) ---
+  const AUDIO_SECTIONS = [
+    { src: 'audio/01.mp3', title: 'Sunny Morning',     startCard: 0,  endCard: 1  },
+    { src: 'audio/02.mp3', title: 'Curious Logic',     startCard: 2,  endCard: 5  },
+    { src: 'audio/03.mp3', title: 'Moving Day',        startCard: 6,  endCard: 7  },
+    { src: 'audio/04.mp3', title: 'Malfunction Alert', startCard: 8,  endCard: 9  },
+    { src: 'audio/05.mp3', title: 'Cyber Ping',        startCard: 10, endCard: 14 },
+    { src: 'audio/06.mp3', title: 'Pixel Parade',      startCard: 15, endCard: 16 },
+  ];
+  const soundBtn = document.getElementById('soundBtn');
+  const soundPrompt = document.getElementById('soundPrompt');
+  const TARGET_VOL = 0.72;
+  const audioEls = [];
+  const audioFadeTimers = [];
+  let soundEnabled = !EXPORT_MODE;
+  let audioBlocked = false;
+  let audioUnlocked = false;
+  let activeSecIdx = -1;
+  let volWritable = null;
+
+  function ensureAudioEl(sIdx) {
+    if (audioEls[sIdx]) return audioEls[sIdx];
+    const el = new Audio();
+    el.src = AUDIO_SECTIONS[sIdx].src;
+    el.preload = 'none';
+    el.playsInline = true;
+    el.loop = false;
+    el.volume = 0;
+    audioEls[sIdx] = el;
+    audioFadeTimers[sIdx] = 0;
+    return el;
+  }
+
+  function detectVolumeWritable(el) {
+    if (volWritable !== null) return volWritable;
+    try {
+      const prev = el.volume;
+      el.volume = 0.37;
+      volWritable = Math.abs(el.volume - 0.37) < 0.05;
+      el.volume = prev;
+    } catch (_) {
+      volWritable = false;
+    }
+    return volWritable;
+  }
+
+  function sectionIndexForCard(ci) {
+    for (let s = 0; s < AUDIO_SECTIONS.length; s++) {
+      if (ci >= AUDIO_SECTIONS[s].startCard && ci <= AUDIO_SECTIONS[s].endCard) return s;
+    }
+    return 0;
+  }
+
+  function sectionOffsetSec(ci, localMs) {
+    const sIdx = sectionIndexForCard(ci);
+    const sec = AUDIO_SECTIONS[sIdx];
+    let total = 0;
+    for (let k = sec.startCard; k < ci; k++) total += (cardDurs[k] || 0);
+    return Math.max(0, (total + (localMs || 0)) / 1000);
+  }
+
+  function preloadSection(sIdx) {
+    if (EXPORT_MODE || sIdx < 0 || sIdx >= AUDIO_SECTIONS.length) return;
+    const el = ensureAudioEl(sIdx);
+    if (el.preload !== 'auto') {
+      el.preload = 'auto';
+      try { el.load(); } catch (_) {}
+    }
+  }
+
+  function cancelFade(sIdx) {
+    if (audioFadeTimers[sIdx]) {
+      cancelAnimationFrame(audioFadeTimers[sIdx]);
+      audioFadeTimers[sIdx] = 0;
+    }
+  }
+
+  function fadeEl(sIdx, target, durMs, pauseAtEnd) {
+    const el = audioEls[sIdx];
+    if (!el) return;
+    cancelFade(sIdx);
+    if (!detectVolumeWritable(el) || durMs <= 0) {
+      if (pauseAtEnd) el.pause();
+      return;
+    }
+    const startVol = el.volume;
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / durMs);
+      const e = 1 - Math.pow(1 - p, 2);
+      try { el.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * e)); } catch (_) {}
+      if (p < 1) {
+        audioFadeTimers[sIdx] = requestAnimationFrame(step);
+      } else {
+        audioFadeTimers[sIdx] = 0;
+        if (pauseAtEnd) el.pause();
+      }
+    };
+    audioFadeTimers[sIdx] = requestAnimationFrame(step);
+  }
+
+  function syncAudioUI() {
+    if (!soundBtn) return;
+    const on = soundEnabled && !audioBlocked;
+    soundBtn.classList.toggle('muted', !on);
+    soundBtn.setAttribute('aria-pressed', String(on));
+    const wordEl = soundBtn.querySelector('.hs-word');
+    if (wordEl) wordEl.textContent = on ? 'On' : 'Off';
+    if (soundPrompt) {
+      soundPrompt.classList.toggle('show', !EXPORT_MODE && soundEnabled && audioBlocked && !paused && !holdPaused && !shotOpen);
+    }
+  }
+
+  function shouldPlayAudio() {
+    return !EXPORT_MODE && soundEnabled && !paused && !holdPaused && !shotOpen && !document.hidden;
+  }
+
+  function seekAudioSafely(el, sec) {
+    const apply = () => {
+      const maxT = Number.isFinite(el.duration) && el.duration > 0.2 ? Math.max(0, el.duration - 0.15) : sec;
+      const clamped = Math.max(0, Math.min(sec, maxT));
+      try { el.currentTime = clamped; } catch (_) {}
+    };
+    if (el.readyState >= 1) apply();
+    else el.addEventListener('loadedmetadata', apply, { once: true });
+    if (el.readyState < 2 && sec > 0.35) {
+      el.addEventListener('canplay', () => {
+        if (Math.abs((el.currentTime || 0) - sec) > 1.0 && !el.ended) apply();
+      }, { once: true });
+    }
+  }
+
+  function pauseAllAudio(fadeMs = 180) {
+    audioEls.forEach((el, sIdx) => {
+      if (!el || el.paused) return;
+      fadeEl(sIdx, 0, fadeMs, true);
+    });
+  }
+
+  function syncAudioForState(opts = {}) {
+    if (EXPORT_MODE) return;
+    const forceSeek = !!opts.forceSeek;
+    const crossfadeMs = opts.crossfadeMs != null ? opts.crossfadeMs : 720;
+    const sIdx = sectionIndexForCard(idx);
+    const targetSec = sectionOffsetSec(idx, elapsed);
+
+    // Preload current + next section so transitions never stutter
+    preloadSection(sIdx);
+    preloadSection(sIdx + 1);
+
+    if (!shouldPlayAudio()) {
+      pauseAllAudio(opts.fadeOutMs != null ? opts.fadeOutMs : 180);
+      syncAudioUI();
+      return;
+    }
+
+    const switching = sIdx !== activeSecIdx;
+    const prevIdx = activeSecIdx;
+    activeSecIdx = sIdx;
+    const el = ensureAudioEl(sIdx);
+
+    if (switching && prevIdx >= 0 && audioEls[prevIdx]) {
+      const prevEl = audioEls[prevIdx];
+      if (!prevEl.paused) {
+        fadeEl(prevIdx, 0, detectVolumeWritable(prevEl) ? crossfadeMs : 0, true);
+      }
+    }
+
+    // Stop any stray third track immediately
+    audioEls.forEach((other, k) => {
+      if (k !== sIdx && k !== prevIdx && other && !other.paused) {
+        cancelFade(k);
+        other.pause();
+      }
+    });
+
+    const drift = Math.abs((el.currentTime || 0) - targetSec);
+    if (forceSeek || (switching && targetSec > 0.35) || (el.paused && drift > 1.2)) {
+      seekAudioSafely(el, targetSec);
+    }
+
+    if (el.paused) {
+      if (detectVolumeWritable(el)) el.volume = 0;
+      let p;
+      try { p = el.play(); } catch (_) { p = null; }
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          audioBlocked = false;
+          audioUnlocked = true;
+          if (!shouldPlayAudio() || activeSecIdx !== sIdx) { el.pause(); return; }
+          fadeEl(sIdx, TARGET_VOL, switching ? crossfadeMs : 220, false);
+          syncAudioUI();
+        }).catch(() => {
+          audioBlocked = true;
+          syncAudioUI();
+        });
+      } else {
+        audioBlocked = false;
+        audioUnlocked = true;
+        fadeEl(sIdx, TARGET_VOL, switching ? crossfadeMs : 220, false);
+      }
+    } else if (detectVolumeWritable(el)) {
+      fadeEl(sIdx, TARGET_VOL, switching ? crossfadeMs : 220, false);
+    }
+    syncAudioUI();
+  }
+
+  function toggleSound(forceVal) {
+    soundEnabled = typeof forceVal === 'boolean' ? forceVal : !soundEnabled;
+    if (soundEnabled) {
+      audioBlocked = false;
+      syncAudioForState({ forceSeek: true, crossfadeMs: 260 });
+    } else {
+      pauseAllAudio(180);
+      syncAudioUI();
+    }
+  }
+
+  if (soundBtn) soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (soundEnabled && audioBlocked) {
+      audioBlocked = false;
+      syncAudioForState({ forceSeek: true, crossfadeMs: 200 });
+    } else {
+      toggleSound();
+    }
+  });
+  if (soundPrompt) soundPrompt.addEventListener('click', (e) => {
+    e.stopPropagation();
+    soundEnabled = true;
+    audioBlocked = false;
+    syncAudioForState({ forceSeek: true, crossfadeMs: 200 });
+  });
+
+  window.__WRAPPED_AUDIO = {
+    sections: AUDIO_SECTIONS,
+    state: () => ({
+      soundEnabled,
+      audioBlocked,
+      audioUnlocked,
+      activeSecIdx,
+      activeSrc: activeSecIdx >= 0 ? AUDIO_SECTIONS[activeSecIdx].src : null,
+      volWritable,
+      tracks: AUDIO_SECTIONS.map((sec, s) => {
+        const el = audioEls[s];
+        return {
+          src: sec.src,
+          created: !!el,
+          preload: el ? el.preload : 'uncreated',
+          paused: el ? el.paused : true,
+          currentTime: el ? Number((el.currentTime || 0).toFixed(2)) : 0,
+          volume: el ? Number((el.volume || 0).toFixed(2)) : 0,
+        };
+      }),
+    }),
+  };
+
+  function applyCard(i, dir = 1, opts = {}) {
     const prev = idx;
     idx = i; elapsed = 0; currentFlip = -1; activeSpot = -1;
     particles = []; rngSeed = 20261219 + i * 97;
@@ -2056,6 +2340,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     if (i === 9) setFlip(0, 0);
     if (i === 16) burstConfetti(95, 0.22);
     updateCardTimeline(i, 0);
+    if (!opts.skipAudio) syncAudioForState({ forceSeek: !!opts.forceSeek, crossfadeMs: opts.crossfadeMs != null ? opts.crossfadeMs : 720 });
   }
 
   function springPopStyle(el, p) {
@@ -2264,9 +2549,9 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     }
   }
 
-  function goTo(t) { const c = Math.max(0, Math.min(cards.length - 1, t)); applyCard(c, c >= idx ? 1 : -1); }
-  function next() { if (idx < cards.length - 1) applyCard(idx + 1, 1); else { paused = true; syncPauseUI(); } }
-  function prev() { if (elapsed > 1400) { elapsed = 0; applyCard(idx, -1); } else if (idx > 0) applyCard(idx - 1, -1); }
+  function goTo(t) { const c = Math.max(0, Math.min(cards.length - 1, t)); applyCard(c, c >= idx ? 1 : -1, { forceSeek: true, crossfadeMs: 520 }); }
+  function next() { if (idx < cards.length - 1) applyCard(idx + 1, 1, { forceSeek: true, crossfadeMs: 520 }); else { paused = true; syncPauseUI({ fadeOutMs: 900 }); } }
+  function prev() { if (elapsed > 1400) { elapsed = 0; applyCard(idx, -1, { forceSeek: true, crossfadeMs: 250 }); } else if (idx > 0) applyCard(idx - 1, -1, { forceSeek: true, crossfadeMs: 420 }); }
   let wakeLock = null;
   let wakeRequesting = false;
   let shotOpen = false;
@@ -2305,23 +2590,29 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       old.release().catch(() => {});
     }
   }
-  document.addEventListener('visibilitychange', syncWakeLock);
+  document.addEventListener('visibilitychange', () => { syncWakeLock(); syncAudioForState({ fadeOutMs: 120 }); });
   ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
-    window.addEventListener(ev, () => {
+    window.addEventListener(ev, (e) => {
       if (shouldKeepAwake() && (!wakeLock || wakeLock.released)) syncWakeLock();
+      if (soundEnabled && audioBlocked && shouldPlayAudio()) {
+        if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #pauseBtn, #shotBtn, #soundPrompt')) return;
+        audioBlocked = false;
+        syncAudioForState({ forceSeek: true, crossfadeMs: 220 });
+      }
     }, { passive: true });
   });
 
-  function syncPauseUI() {
+  function syncPauseUI(audioOpts = {}) {
     stage.classList.toggle('paused', paused || holdPaused || shotOpen);
     pauseBtn.textContent = paused ? '▶' : '❚❚';
     syncWakeLock();
+    syncAudioForState(audioOpts);
   }
 
   pauseBtn.addEventListener('click', (e) => { e.stopPropagation(); paused = !paused; syncPauseUI(); });
   if (cleanBtn) cleanBtn.addEventListener('click', (e) => { e.stopPropagation(); stage.classList.add('clean-ui'); });
   restoreUiBtn.addEventListener('click', (e) => { e.stopPropagation(); stage.classList.remove('clean-ui'); });
-  replayBtn.addEventListener('click', (e) => { e.stopPropagation(); paused = false; syncPauseUI(); applyCard(0, 1); });
+  replayBtn.addEventListener('click', (e) => { e.stopPropagation(); paused = false; applyCard(0, 1, { skipAudio: true }); syncPauseUI({ forceSeek: true, crossfadeMs: 260 }); });
 
   const shareBtn = document.getElementById('shareBtn'), shareToast = document.getElementById('shareToast');
   let toastTimer = null;
@@ -2502,7 +2793,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
         allowTaint: true,
         logging: false,
         backgroundColor: '#08080c',
-        ignoreElements: (el) => el.id === 'shotModal' || el.id === 'shotFlash' || el.id === 'shareToast' || el.id === 'topHud' || el.id === 'progressWrap' || el.id === 'restoreUiBtn' || el.id === 'grain',
+        ignoreElements: (el) => el.id === 'shotModal' || el.id === 'shotFlash' || el.id === 'shareToast' || el.id === 'soundPrompt' || el.id === 'topHud' || el.id === 'progressWrap' || el.id === 'restoreUiBtn' || el.id === 'grain',
         onclone: (clonedDoc) => {
           const st = clonedDoc.createElement('style');
           st.textContent = '.card.active, .card.active * { animation: none !important; transition: none !important; }';
@@ -2593,6 +2884,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev();
     else if (e.key === ' ') { e.preventDefault(); paused = !paused; syncPauseUI(); }
     else if (e.key.toLowerCase() === 'h') stage.classList.toggle('clean-ui');
+    else if (e.key.toLowerCase() === 'm') toggleSound();
     else if (e.key.toLowerCase() === 's' && !e.metaKey && !e.ctrlKey && !e.altKey) captureCurrentCard();
   });
 
@@ -2601,8 +2893,9 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     seek(globalMs) {
       let rem = Math.max(0, Math.min(totalMs - 1, globalMs)), ci = 0;
       while (ci < cardDurs.length - 1 && rem >= cardDurs[ci]) { rem -= cardDurs[ci]; ci++; }
-      if (ci !== idx) applyCard(ci, 1);
+      if (ci !== idx) applyCard(ci, 1, { skipAudio: true });
       elapsed = rem; updateCardTimeline(ci, rem);
+      if (!EXPORT_MODE) syncAudioForState({ forceSeek: true, crossfadeMs: 280 });
       document.getAnimations({ subtree: true }).forEach(a => { a.pause(); try { a.currentTime = rem; } catch (_) {} });
       particles = []; rngSeed = 20261219 + ci * 97;
       if (ci === 0 && rem >= 20000) { burstConfetti(85, 0.25); for (let k = 0; k < Math.min(Math.floor((rem-20000)/16.67), 180); k++) stepFX(16.67); }
@@ -2620,12 +2913,12 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     const dt = Math.min(80, Math.max(0, now - lastTs)); lastTs = now;
     if (!EXPORT_MODE && !paused && !holdPaused && !shotOpen) {
       elapsed += dt; updateCardTimeline(idx, elapsed);
-      if (elapsed >= cardDurs[idx]) { if (idx < cards.length - 1) applyCard(idx + 1, 1); else { paused = true; syncPauseUI(); } }
+      if (elapsed >= cardDurs[idx]) { if (idx < cards.length - 1) applyCard(idx + 1, 1); else { paused = true; syncPauseUI({ fadeOutMs: 1200 }); } }
       stepFX(dt);
     }
     requestAnimationFrame(loop);
   }
-  applyCard(0, 1); syncPauseUI();
+  applyCard(0, 1, { skipAudio: true }); syncPauseUI({ forceSeek: true, crossfadeMs: 260 });
   if (EXPORT_MODE) window.__WRAPPED_EXPORT.seek(0); else requestAnimationFrame(loop);
 })();
 </script>
