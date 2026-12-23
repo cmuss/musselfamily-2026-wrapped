@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Musselfamily + April 2026 Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
   :root {
     --spring: cubic-bezier(0.22, 1.38, 0.42, 1);
@@ -88,14 +91,14 @@
   .hud-btn {
     border: 1.5px solid rgba(255,255,255,0.28); background: rgba(8,8,12,0.72);
     backdrop-filter: blur(10px); color: #fff; border-radius: 999px;
-    min-height: 34px; padding: 6px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    min-height: 38px; padding: 7px 13px; font-family: var(--mono); font-size: 11.5px; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
   }
   .hud-btn:active { transform: scale(0.93); }
-  #pauseBtn { min-width: 38px; font-size: 12.5px; padding: 6px 10px; }
+  #pauseBtn { min-width: 50px; min-height: 40px; font-size: 16px; padding: 7px 14px; border-width: 2px; }
   .hud-counter {
-    font-family: var(--mono); font-size: 11px; font-weight: 900; min-height: 34px;
-    padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 900; min-height: 38px;
+    padding: 7px 11px; border-radius: 999px; display: inline-flex; align-items: center;
     background: rgba(8,8,12,0.72); border: 1.5px solid rgba(255,255,255,0.22); color: #fff; white-space: nowrap;
   }
 
@@ -122,17 +125,17 @@
   #stage.capturing .clean-hide { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   #stage.capturing #grain { display: none !important; }
 
-  .hud-shot { min-width: 36px; padding: 6px 9px; font-size: 14px; line-height: 1; }
+  .hud-shot { padding: 7px 13px; font-size: 11.5px; line-height: 1; }
   .hud-shot:active { transform: scale(0.92); }
   .hud-shot:disabled { opacity: 0.55; cursor: wait; }
   @media (max-width: 400px) {
     #topHud { left: 8px; right: 8px; }
-    .hud-brand { font-size: 9.5px; padding: 6px 9px; }
+    .hud-brand { font-size: 10px; padding: 6px 9px; min-height: 36px; }
     .hud-brand .hb-word { display: none; }
     .hud-actions { gap: 5px; }
-    .hud-btn { font-size: 10.5px; padding: 6px 10px; }
-    .hud-counter { font-size: 10.5px; padding: 6px 8px; }
-    .hud-shot { min-width: 34px; padding: 6px 8px; font-size: 13px; }
+    .hud-btn { font-size: 11px; padding: 6px 11px; min-height: 36px; }
+    #pauseBtn { min-width: 46px; min-height: 38px; font-size: 15px; padding: 6px 12px; }
+    .hud-counter { font-size: 10.5px; padding: 6px 9px; min-height: 36px; }
   }
 
   #shotFlash {
@@ -494,16 +497,22 @@
   .c7-lead h2 { font-size: clamp(34px, 10vw, 48px); font-weight: 900; line-height: 0.96; letter-spacing: -0.05em; margin-top: 10px; }
   .c7-lead p { margin-top: 12px; font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--volt); letter-spacing: 0.08em; text-transform: uppercase; }
   .c7-stage-a {
-    position: absolute; inset: 0; z-index: 25; background: var(--obs);
+    position: absolute; inset: 0; z-index: 25; background: radial-gradient(circle at 50% 24%, #7f1d1d 0%, #17080a 48%, var(--obs) 85%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px; text-align: center;
+    padding: 66px 18px 20px; text-align: center;
   }
   .c7.show-lead .c7-stage-a,
   .c7.show-zuck .c7-stage-a { display: none; }
-  .c7-big { font-size: clamp(68px, 21vw, 92px); font-weight: 900; line-height: 0.88; letter-spacing: -0.06em; color: var(--volt); text-shadow: 0 0 38px rgba(198,255,0,0.35); margin: 8px 0 6px; }
+  .manic-a1-frame {
+    width: 190px; height: 222px; border-radius: 20px; overflow: hidden;
+    border: 3px solid var(--volt); background: #0b0405; margin: 2px auto 8px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.75), 0 0 28px rgba(0,229,255,0.28); flex-shrink: 0;
+  }
+  .manic-a1-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; will-change: transform; }
+  .c7-big { font-size: clamp(56px, 16vw, 76px); font-weight: 900; line-height: 0.88; letter-spacing: -0.06em; color: var(--volt); text-shadow: 0 0 38px rgba(198,255,0,0.35); margin: 2px 0 4px; }
   .logo-burst {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    width: 100%; max-width: 286px; margin: 14px 0 8px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    width: 100%; max-width: 286px; margin: 10px 0 4px;
   }
   .l-tile {
     background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18);
@@ -747,8 +756,67 @@
     padding: 4px 12px; font-family: var(--mono); font-size: 10px; font-weight: 900;
     letter-spacing: 0.08em; text-transform: uppercase;
   }
-  .bonus-icons { font-size: 26px; letter-spacing: 6px; line-height: 1.1; margin-top: 2px; }
-  .bonus-inner h3 { font-size: 23px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.04; color: #fff; }
+  .pocket-marquee { display: block; width: 100%; margin: 4px 0 2px; }
+  .marquee-frame {
+    display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: center;
+    gap: 8px; padding: 9px 14px 11px; max-width: 100%;
+    background:
+      radial-gradient(ellipse at 78% 50%, rgba(255,30,45,0.22) 0%, transparent 56%),
+      radial-gradient(ellipse at 32% 50%, rgba(255,255,255,0.14) 0%, transparent 60%),
+      linear-gradient(180deg, #1d1d24 0%, #09090d 55%, #121218 100%);
+    border: 2.5px solid #09090d; border-radius: 12px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.92), inset 0 0 16px rgba(255,255,255,0.1), 0 6px 16px rgba(0,0,0,0.55);
+  }
+  .marquee-block {
+    display: inline-flex; align-items: center;
+    font-family: "Anton", "Impact", sans-serif; font-size: 21px; font-weight: 400;
+    letter-spacing: 0.03em; line-height: 0.96; color: #fff; text-transform: uppercase;
+    text-shadow: 0 0 6px rgba(255,255,255,0.72), 0 0 14px rgba(226,232,240,0.42), 0 2px 0 #1e293b;
+    white-space: nowrap; animation: lightboxHum 9.2s linear infinite;
+  }
+  .marquee-coin {
+    width: 19px; height: 19px; margin-right: 4px; flex-shrink: 0;
+    filter: drop-shadow(0 0 3px rgba(255,255,255,0.55));
+    transform: rotate(-8deg) translateY(-1px);
+  }
+  .marquee-script-wrap {
+    position: relative; display: inline-flex; flex-direction: column; align-items: center;
+    transform: rotate(-6deg) translateY(-1px); padding-right: 3px;
+  }
+  .marquee-script {
+    font-family: "Yellowtail", "Brush Script MT", Georgia, serif; font-size: 28px; font-weight: 400;
+    line-height: 0.88; color: #ff2638; letter-spacing: 0.01em; white-space: nowrap;
+    text-shadow: 0 0 6px rgba(255,36,56,0.95), 0 0 16px rgba(255,20,40,0.85), 0 0 26px rgba(220,20,40,0.62), 0 2px 0 #6b0812;
+    animation: neonScriptZap 7.4s linear infinite;
+  }
+  .marquee-swoosh {
+    width: 108%; height: 9px; margin-top: -3px; overflow: visible;
+    filter: drop-shadow(0 0 5px rgba(255,36,56,0.95)) drop-shadow(0 0 10px rgba(255,20,40,0.75));
+    animation: neonSwooshZap 7.4s linear infinite;
+  }
+  @keyframes neonScriptZap {
+    0%, 19%, 22.2%, 53%, 55.5%, 69.5%, 73.2%, 100% {
+      opacity: 1; color: #ff2638;
+      text-shadow: 0 0 6px rgba(255,36,56,0.95), 0 0 16px rgba(255,20,40,0.85), 0 0 26px rgba(220,20,40,0.62), 0 2px 0 #6b0812;
+    }
+    20%, 21.4% { opacity: 0.58; color: #b51524; text-shadow: 0 0 3px rgba(255,36,56,0.35), 0 2px 0 #3a040a; }
+    54% { opacity: 0.32; color: #6b0c16; text-shadow: 0 2px 0 #260307; }
+    70.2%, 71.1% { opacity: 0.16; color: #46080f; text-shadow: 0 2px 0 #1b0305; }
+    71.5% { opacity: 0.92; color: #ff4555; text-shadow: 0 0 10px rgba(255,65,80,1), 0 0 24px rgba(255,20,40,0.92); }
+    72.1% { opacity: 0.24; color: #5c0912; text-shadow: 0 2px 0 #1b0305; }
+  }
+  @keyframes neonSwooshZap {
+    0%, 19.5%, 22%, 69.2%, 73.6%, 100% { opacity: 1; filter: drop-shadow(0 0 5px rgba(255,36,56,0.95)) drop-shadow(0 0 10px rgba(255,20,40,0.75)); }
+    20.6% { opacity: 0.45; filter: drop-shadow(0 0 1px rgba(255,36,56,0.3)); }
+    70.4%, 71.4% { opacity: 0.12; filter: none; }
+    72.3% { opacity: 0.85; filter: drop-shadow(0 0 9px rgba(255,45,60,1)); }
+  }
+  @keyframes lightboxHum {
+    0%, 42%, 44.5%, 70%, 73.4%, 93%, 95.5%, 100% { opacity: 1; text-shadow: 0 0 6px rgba(255,255,255,0.72), 0 0 14px rgba(226,232,240,0.42), 0 2px 0 #1e293b; }
+    43.2% { opacity: 0.72; text-shadow: 0 0 2px rgba(255,255,255,0.28), 0 2px 0 #1e293b; }
+    70.8% { opacity: 0.56; text-shadow: 0 0 2px rgba(255,255,255,0.2), 0 2px 0 #1e293b; }
+    94.2% { opacity: 0.8; text-shadow: 0 0 4px rgba(255,255,255,0.4), 0 2px 0 #1e293b; }
+  }
   .bonus-inner p { font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,0.86); line-height: 1.25; }
   .bonus-cta {
     margin-top: 5px; width: 100%; background: var(--volt); color: var(--ink);
@@ -912,10 +980,9 @@
   <div id="topHud">
     <div class="hud-brand"><span class="hud-dot"></span><span>2026<span class="hb-word"> WRAPPED</span></span></div>
     <div class="hud-actions">
-      <button class="hud-btn hud-shot" id="shotBtn" type="button" aria-label="Save screenshot of this card" title="Screenshot card">📸</button>
-      <button class="hud-btn" id="pauseBtn" type="button">❚❚</button>
-      <button class="hud-btn" id="cleanBtn" type="button">Hide UI</button>
-      <span class="hud-counter" id="cardCounter">1/18</span>
+      <button class="hud-btn hud-shot" id="shotBtn" type="button" aria-label="Screenshot this card">Screenshot</button>
+      <button class="hud-btn" id="pauseBtn" type="button" aria-label="Pause or resume">❚❚</button>
+      <span class="hud-counter" id="cardCounter">1/17</span>
     </div>
   </div>
   <button id="restoreUiBtn" type="button">Show UI</button>
@@ -1084,7 +1151,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>1. Colin (Paragraph Guy!)</strong><b>16.1</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="100" data-d="4800"></div></div>
-            <div class="wpm-sub">101 texts · longest: 80 words</div>
           </div>
         </div>
         <div class="wpm-row pop" style="--d:3.75s">
@@ -1092,7 +1158,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>2. Candice</strong><b>8.8</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="54.7" data-d="3950"></div></div>
-            <div class="wpm-sub">331 texts · 2,925 total words (#1!)</div>
           </div>
         </div>
         <div class="wpm-row pop" style="--d:2.9s">
@@ -1100,7 +1165,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>3. April</strong><b>7.9</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="49.1" data-d="3100"></div></div>
-            <div class="wpm-sub">15 texts · 118 total words</div>
           </div>
         </div>
         <div class="wpm-row pop" style="--d:2.05s">
@@ -1108,7 +1172,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>4. Steve</strong><b>7.3</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="45.3" data-d="2250"></div></div>
-            <div class="wpm-sub">333 texts · 2,428 total words</div>
           </div>
         </div>
         <div class="wpm-row pop" style="--d:1.2s">
@@ -1116,7 +1179,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>5. Courtney</strong><b>6.1</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="37.9" data-d="1400"></div></div>
-            <div class="wpm-sub">210 texts · 1,275 total words</div>
           </div>
         </div>
         <div class="wpm-row pop" style="--d:0.35s">
@@ -1124,7 +1186,6 @@
           <div class="wpm-body">
             <div class="wpm-head"><strong>6. Sherry</strong><b>5.7</b></div>
             <div class="wpm-track"><div class="wpm-fill" data-w="35.4" data-d="550"></div></div>
-            <div class="wpm-sub">168 texts · crisp &amp; straight to the point</div>
           </div>
         </div>
       </div>
@@ -1214,9 +1275,6 @@
           <div class="tp-track" style="height:10px"><div class="tp-fill" data-w="18.5" data-d="600"></div></div>
           <div class="tp-sub">4 family members · track, dance, pickleball, swim &amp; hoops</div>
         </div>
-      </div>
-      <div class="tp-foot pop" style="--d:12.0s;margin-top:8px">
-        12 beach-house msgs separated from House · Corkscrew = 1 mention 😅
       </div>
     </section>
 
@@ -1324,9 +1382,12 @@
         <p>Brace yourself for the numbers…</p>
       </div>
 
-      <!-- Stage A1: 234 links sent + slowly popping platform logos -->
+      <!-- Stage A1: Manic phone-glow Steve + 234 links sent + slowly popping platform logos -->
       <div class="c7-stage-a">
         <div class="kicker orange">Act II · Intervention</div>
+        <div class="manic-a1-frame" id="manicA1Frame">
+          <img data-asset="steve_manic" alt="Steve staring maniacally with a huge grin at his glowing phone">
+        </div>
         <div class="c7-big"><span class="count" data-to="234" data-start="3250" data-dur="1300">234</span></div>
         <p style="font-family:var(--mono);font-size:11.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#fff;margin-bottom:4px">Links Sent in 2026</p>
         <p style="font-size:12.5px;font-weight:700;color:rgba(255,255,255,0.86)">That's <strong style="color:var(--volt)">82.7%</strong> of all 283 links in the chat.</p>
@@ -1404,27 +1465,27 @@
       <div class="plat-list">
         <div class="pl-row meta pop" style="--d:5.05s">
           <div class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 11.5c0-3.2-1.8-5.5-4.5-5.5C8.6 6 6.5 8.5 6.5 12s2.1 6 5.2 6c2.2 0 4-.9 4.8-2.4M16 11.5c0 2.5-1.3 3.7-2.8 3.7-1.4 0-2.2-.9-2.2-2.2 0-1.4 1.1-2.4 2.7-2.4 2.8 0 4.3 1.4 4.3 3.5"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>Threads</strong><b>100</b></div><div class="pl-track"><div class="pl-fill" data-w="100" data-d="5200"></div></div><div class="pl-sub">44 /post/ · 56 /share/</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>Threads</strong><b>100</b></div><div class="pl-track"><div class="pl-fill" data-w="100" data-d="5200"></div></div></div>
         </div>
         <div class="pl-row meta pop" style="--d:4.1s">
           <div class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b9d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>Instagram</strong><b>94</b></div><div class="pl-track"><div class="pl-fill" data-w="94" data-d="4250"></div></div><div class="pl-sub">84 Reels · 5 Stories · 5 Posts</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>Instagram</strong><b>94</b></div><div class="pl-track"><div class="pl-fill" data-w="94" data-d="4250"></div></div></div>
         </div>
         <div class="pl-row meta pop" style="--d:3.15s">
           <div class="pl-ic"><svg viewBox="0 0 24 24" fill="#3b82f6"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>Facebook</strong><b>19</b></div><div class="pl-track"><div class="pl-fill" data-w="19" data-d="3300"></div></div><div class="pl-sub">Reels, videos &amp; posts (18 + 1 m.fb)</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>Facebook</strong><b>19</b></div><div class="pl-track"><div class="pl-fill" data-w="19" data-d="3300"></div></div></div>
         </div>
         <div class="pl-row pop" style="--d:2.2s">
           <div class="pl-ic"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.4H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10.1 0 12s.5 3.8 1.3 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>Google</strong><b>15</b></div><div class="pl-track"><div class="pl-fill dim" data-w="15" data-d="2350"></div></div><div class="pl-sub">13 share.google · 2 Search</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>Google</strong><b>15</b></div><div class="pl-track"><div class="pl-fill dim" data-w="15" data-d="2350"></div></div></div>
         </div>
         <div class="pl-row pop" style="--d:1.25s">
           <div class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>Other Web</strong><b>5</b></div><div class="pl-track"><div class="pl-fill dim" data-w="6" data-d="1400"></div></div><div class="pl-sub">Otterbein's ×2 · T-Mobile · PetSmart · College Investor</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>Other Web</strong><b>5</b></div><div class="pl-track"><div class="pl-fill dim" data-w="6" data-d="1400"></div></div></div>
         </div>
         <div class="pl-row pop" style="--d:0.3s">
           <div class="pl-ic"><svg viewBox="0 0 24 24" fill="#ef4444"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="#fff"/></svg></div>
-          <div class="pl-body"><div class="pl-head"><strong>YouTube Shorts</strong><b>1</b></div><div class="pl-track"><div class="pl-fill dim" data-w="2" data-d="450"></div></div><div class="pl-sub">Single cameo</div></div>
+          <div class="pl-body"><div class="pl-head"><strong>YouTube Shorts</strong><b>1</b></div><div class="pl-track"><div class="pl-fill dim" data-w="2" data-d="450"></div></div></div>
         </div>
       </div>
       <div class="meta-callout pop" style="--d:6.4s">META PLATFORMS = 213 OF 234 (91.0%)</div>
@@ -1439,7 +1500,7 @@
       </div>
     </section>
 
-    <!-- #13 NEW: STEVE'S POSTED TOPICS — SPINNING ORBITAL BUBBLES (15s) -->
+    <!-- #13 STEVE'S POSTED TOPICS — SPINNING ORBITAL BUBBLES (15s) -->
     <section class="card cstop" data-dur="15000" data-ambient="#4f46e5" data-card-key="steveTopics">
       <div class="kicker volt pop" style="--d:0.04s">Steve's Link Galaxy · 2026</div>
       <h2 class="h-lg pop" style="--d:0.08s">What Steve<br>Actually Posted</h2>
@@ -1448,42 +1509,9 @@
         <div class="orb-ring-bg" style="width:320px;height:320px;opacity:0.55"></div>
         <div class="orb-center"><img data-asset="steve" alt="Steve"></div>
       </div>
-      <div class="orb-foot pop" style="--d:0.22s">Bigger bubble = more links · 147 categorized 2026 links</div>
     </section>
 
-    <!-- #14 STEVE'S LINK PACE (MANIC GLOW INTRO 0-3.4s -> LADDER, 14.5s) -->
-    <section class="card c10 show-manic" data-dur="14500" data-ambient="#dc2626" data-card-key="pace">
-      <div class="c10-manic" id="c10Manic">
-        <div class="kicker volt">Peak Scrolling Energy</div>
-        <div class="manic-frame" id="manicFrame">
-          <img data-asset="steve_manic" alt="Steve staring maniacally with a huge grin at his glowing phone">
-        </div>
-        <h2>Just One More Link…</h2>
-        <p>The exact face before a 7-link day</p>
-      </div>
-      <div class="kicker orange pop" style="--d:3.45s">How Fast Was It?</div>
-      <h2 class="h-lg pop" style="--d:3.55s">Steve's Link<br>Pace, Explained</h2>
-      <div class="pace-ladder">
-        <div class="pace-rung pop" style="--d:3.9s">
-          <div class="pace-num"><strong>4.6</strong><small>per week</small></div>
-          <div class="pace-txt"><strong>Normal Week</strong><span>About 1 link every 36 hours, all year long.</span></div>
-        </div>
-        <div class="pace-rung pop" style="--d:5.6s">
-          <div class="pace-num"><strong>20</strong><small>in 7 days</small></div>
-          <div class="pace-txt"><strong>Biggest Week (Nov 23–29)</strong><span>Nearly 3 links a day through Thanksgiving.</span></div>
-        </div>
-        <div class="pace-rung hot pop" style="--d:7.5s">
-          <div class="pace-num"><strong>7</strong><small>in 1 day</small></div>
-          <div class="pace-txt"><strong>Biggest Day (Sat, Dec 19)</strong><span>Runner-up: 6 links (Dec 12 ET) · 5 links (2×).</span></div>
-        </div>
-        <div class="pace-rung volt slam" style="--d:9.4s">
-          <div class="pace-num"><strong>3</strong><small>in 6 min</small></div>
-          <div class="pace-txt"><strong>Fastest Burst (Feb 20 ET)</strong><span>Plus two tied 2-min drops (Dec 13 8:00 AM &amp; Dec 15 5:09 PM ET).</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- #15 STANDALONE CARD: *BUZZ!* *BUZZ!* *DING!* (9s) -->
+    <!-- #14 STANDALONE CARD: *BUZZ!* *BUZZ!* *DING!* (9s) -->
     <section class="card cbuzz" data-dur="9000" data-ambient="#7c3aed" data-card-key="buzz">
       <div class="kicker volt pop" style="--d:0.04s">Meanwhile, Everyone Else…</div>
       <h2 class="slam" style="--d:0.1s">*BUZZ!* *BUZZ!* *DING!*</h2>
@@ -1496,7 +1524,7 @@
       </div>
     </section>
 
-    <!-- #16 TIME OF DAY (ET, 4AM–3:59AM) + STAGED EARLIEST / LATEST CALLOUTS (16s) -->
+    <!-- #15 TIME OF DAY (ET, 4AM–3:59AM) + STAGED EARLIEST / LATEST CALLOUTS (16s) -->
     <section class="card c11" data-dur="16000" data-ambient="#0891b2" data-card-key="tod">
       <div class="kicker cyan pop" style="--d:0.04s">Eastern Time (ET) · All 234 Links</div>
       <h2 class="h-lg pop" style="--d:0.08s">What Time Does<br>Steve Hit "Send"?</h2>
@@ -1576,8 +1604,31 @@
       <a class="bonus-arcade slam" style="--d:0.32s" id="steveGameLink" href="https://cmuss.github.io/steves-link-arcade/" target="_blank" rel="noopener">
         <div class="bonus-inner">
           <span class="bonus-pill">★ Bonus Games Unlocked ★</span>
-          <div class="bonus-icons">🕹️ 🏆 🎯</div>
-          <h3>Steve's Link Arcade</h3>
+          <div class="pocket-marquee" aria-label="Steve's Link Arcade">
+            <span class="marquee-frame">
+              <span class="marquee-block">
+                <svg class="marquee-coin" viewBox="0 0 36 36" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="wrapCoinShine" cx="35%" cy="32%" r="68%">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="48%" stop-color="#cbd5e1" />
+                      <stop offset="100%" stop-color="#64748b" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="18" cy="18" r="16" fill="url(#wrapCoinShine)" stroke="#334155" stroke-width="2" />
+                  <circle cx="18" cy="18" r="12" fill="none" stroke="#f8fafc" stroke-width="1.2" stroke-dasharray="2 2" opacity="0.8" />
+                  <text x="18" y="22.5" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11.5" fill="#1e293b">25¢</text>
+                </svg>
+                STEVE'S LINK
+              </span>
+              <span class="marquee-script-wrap">
+                <span class="marquee-script">Arcade</span>
+                <svg class="marquee-swoosh" viewBox="0 0 180 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M8 14 Q92 4 172 10" fill="none" stroke="#ff1e2d" stroke-width="4.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </span>
+          </div>
           <p>Think you know what Steve actually sent?<br>Play the bonus mini-games right now!</p>
           <div class="bonus-cta">Play All Bonus Games →</div>
         </div>
@@ -1918,12 +1969,11 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   ];
   const cqViewport = document.getElementById('cqViewport');
   const cqTrack = document.getElementById('cqTrack');
-  SHERRY_QS.forEach(([dt, txt], k) => {
+  SHERRY_QS.forEach(([dt, txt]) => {
     const pill = document.createElement('div'); pill.className = 'q-pill';
-    const qn = document.createElement('span'); qn.className = 'qn'; qn.textContent = String(k + 1);
     const qd = document.createElement('span'); qd.className = 'qd'; qd.textContent = dt;
     const qt = document.createElement('span'); qt.textContent = txt;
-    pill.appendChild(qn); pill.appendChild(qd); pill.appendChild(qt);
+    pill.appendChild(qd); pill.appendChild(qt);
     cqTrack.appendChild(pill);
   });
 
@@ -1965,8 +2015,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   const zuckRing = document.getElementById('zuckRing');
   const zuckDollars = Array.from(document.querySelectorAll('.zuck-dollar'));
   const zmBadges = Array.from(document.querySelectorAll('.zm-badge'));
-  const paceCard = cards[13];
-  const manicFrame = document.getElementById('manicFrame');
+  const manicA1Frame = document.getElementById('manicA1Frame');
   const buzzFrame = document.getElementById('buzzFrame');
   const extEarly = document.getElementById('extEarly');
   const extLate = document.getElementById('extLate');
@@ -2005,8 +2054,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     if (i === 6) { cqCard.classList.remove('show-list'); cqTrack.style.transform = 'translateY(0px)'; }
     if (i === 8) { c7Card.classList.add('show-lead'); c7Card.classList.remove('show-zuck'); }
     if (i === 9) setFlip(0, 0);
-    if (i === 13) paceCard.classList.add('show-manic');
-    if (i === 17) burstConfetti(95, 0.22);
+    if (i === 16) burstConfetti(95, 0.22);
     updateCardTimeline(i, 0);
   }
 
@@ -2112,6 +2160,11 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
         const pulse = 1 + Math.sin(ms / 110) * 0.12;
         sirenBadge.style.transform = `scale(${pulse.toFixed(3)}) rotate(${spin.toFixed(1)}deg)`;
       }
+      if (!showLead && !showZuck && manicA1Frame) {
+        const am = Math.max(0, ms - 3200);
+        const imgEl = manicA1Frame.querySelector('img');
+        if (imgEl) imgEl.style.transform = `scale(${(1 + Math.min(1, am / 8000) * 0.1).toFixed(3)})`;
+      }
       logoTiles.forEach(t => t.classList.toggle('on', ms >= Number(t.dataset.t)));
       if (showZuck) {
         const zm = ms - 11800;
@@ -2179,21 +2232,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 14: Manic phone-glow Steve intro (0-3.4s) -> pace ladder (3.4-14.5s)
+    // Card 14: Standalone "BUZZ! BUZZ! DING!" phone vibration + zoom
     if (i === 13) {
-      const showManic = ms < 3400;
-      paceCard.classList.toggle('show-manic', showManic);
-      if (showManic) {
-        const p = Math.min(1, ms / 3400);
-        const enter = easeOutCubic(ms / 480);
-        const imgEl = manicFrame.querySelector('img');
-        manicFrame.style.opacity = String(enter);
-        if (imgEl) imgEl.style.transform = `scale(${(1 + p * 0.09).toFixed(3)})`;
-      }
-    }
-
-    // Card 15: Standalone "BUZZ! BUZZ! DING!" phone vibration + zoom
-    if (i === 14) {
       const enter = easeOutCubic(ms / 600);
       const cycle = ms % 1600;
       const shake = cycle < 380 ? Math.sin(ms / 24) * 5 * (1 - cycle / 380) : 0;
@@ -2202,8 +2242,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       buzzFrame.style.transform = `translateX(${shake.toFixed(1)}px) scale(${(0.88 + enter * 0.12) * zoom})`;
     }
 
-    // Card 16: 24-hour SVG bars (ET) -> Earliest (6.0s) -> Latest (9.8s)
-    if (i === 15) {
+    // Card 15: 24-hour SVG bars (ET) -> Earliest (6.0s) -> Latest (9.8s)
+    if (i === 14) {
       todBars.forEach(({ i: hIdx, bh, bot, hasTxt }) => {
         const p = easeOutCubic((ms - (250 + hIdx * 170)) / 650);
         const cur = bh * p;
@@ -2215,8 +2255,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       springPopStyle(extLate, (ms - 9800) / 700);
     }
 
-    // Card 17: Busiest Day Dec 19 — slow staggered reveal of all 7 rows + footer
-    if (i === 16) {
+    // Card 16: Busiest Day Dec 19 — slow staggered reveal of all 7 rows + footer
+    if (i === 15) {
       bdRows.forEach(row => {
         springPopStyle(row, (ms - Number(row.dataset.t || 600)) / 650);
       });
@@ -2279,7 +2319,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   }
 
   pauseBtn.addEventListener('click', (e) => { e.stopPropagation(); paused = !paused; syncPauseUI(); });
-  cleanBtn.addEventListener('click', (e) => { e.stopPropagation(); stage.classList.add('clean-ui'); });
+  if (cleanBtn) cleanBtn.addEventListener('click', (e) => { e.stopPropagation(); stage.classList.add('clean-ui'); });
   restoreUiBtn.addEventListener('click', (e) => { e.stopPropagation(); stage.classList.remove('clean-ui'); });
   replayBtn.addEventListener('click', (e) => { e.stopPropagation(); paused = false; syncPauseUI(); applyCard(0, 1); });
 
@@ -2566,7 +2606,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       document.getAnimations({ subtree: true }).forEach(a => { a.pause(); try { a.currentTime = rem; } catch (_) {} });
       particles = []; rngSeed = 20261219 + ci * 97;
       if (ci === 0 && rem >= 20000) { burstConfetti(85, 0.25); for (let k = 0; k < Math.min(Math.floor((rem-20000)/16.67), 180); k++) stepFX(16.67); }
-      else if (ci === 17) { burstConfetti(95, 0.22); for (let k = 0; k < Math.min(Math.floor(rem/16.67), 180); k++) stepFX(16.67); }
+      else if (ci === 16) { burstConfetti(95, 0.22); for (let k = 0; k < Math.min(Math.floor(rem/16.67), 180); k++) stepFX(16.67); }
       else stepFX(0);
       return { cardIndex: ci, localMs: rem };
     },
