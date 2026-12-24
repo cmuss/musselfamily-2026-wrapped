@@ -363,10 +363,8 @@
     font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 5px 10px;
     border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
   }
-  .c1.phase-intro .c1-rail,
-  .c1.phase-intro .c1-spot,
-  .c1.phase-intro .c1-final { display: none; }
-  .c1:not(.phase-intro) .c1-intro { display: none; }
+  .c1-intro-card .c1-intro { display: flex; }
+  .c1-cast-card.phase-final .c1-spot { display: none; }
   .c1-rail { display: flex; gap: 7px; justify-content: center; margin-bottom: 14px; height: 42px; align-items: center; }
   .c1-rail-av {
     width: 34px; height: 34px; border-radius: 50%; overflow: hidden;
@@ -1038,7 +1036,7 @@
       <button class="hud-btn hud-sound" id="soundBtn" type="button" aria-label="Mute or unmute music" aria-pressed="true"><svg class="hs-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg><svg class="hs-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg><span class="hs-word">On</span></button>
       <button class="hud-btn hud-shot" id="shotBtn" type="button" aria-label="Screenshot this card">Screenshot</button>
       <button class="hud-btn" id="pauseBtn" type="button" aria-label="Pause or resume">❚❚</button>
-      <span class="hud-counter" id="cardCounter">1/17</span>
+      <span class="hud-counter" id="cardCounter">1/18</span>
     </div>
   </div>
   <button id="restoreUiBtn" type="button">Show UI</button>
@@ -1066,8 +1064,8 @@
 
   <div id="cards">
 
-    <!-- #1 TITLE FOCUS -> 6-PERSON SPOTLIGHT (2.8s EACH!) -> BENTO + COUNT-UPS (26s) -->
-    <section class="card c1 phase-intro" data-dur="26000" data-ambient="#254bff" data-card-key="c1">
+    <!-- #1 TITLE REVEAL & SOUND CTA (6s) -->
+    <section class="card c1 c1-intro-card" data-dur="6000" data-ambient="#254bff" data-card-key="c1intro">
       <div class="bg-decor">
         <div class="sunburst"></div>
         <div class="blob" style="width:210px;height:210px;background:#ff3b6b;top:-40px;right:-40px;"></div>
@@ -1102,6 +1100,16 @@
           <span>100% 2026</span>
         </div>
       </div>
+    </section>
+
+    <!-- #2 MEET THE FAMILY: 6-PERSON SPOTLIGHT (2.8s EACH) -> BENTO + COUNT-UPS (23s) -->
+    <section class="card c1 c1-cast-card" data-dur="23000" data-ambient="#254bff" data-card-key="c1cast">
+      <div class="bg-decor">
+        <div class="sunburst"></div>
+        <div class="blob" style="width:210px;height:210px;background:#ff3b6b;top:-40px;right:-40px;"></div>
+        <div class="blob" style="width:190px;height:190px;background:#c6ff00;bottom:-30px;left:-40px;animation-delay:2s;"></div>
+      </div>
+      <div class="kicker dark">Meet the Group Chat · 6 People</div>
       <div class="c1-rail" id="c1Rail"></div>
       <div class="c1-spot" id="c1Spot">
         <div class="spot-ring" id="spotRing" style="--rc:#c6ff00;--rcg:rgba(198,255,0,0.35)">
@@ -1123,10 +1131,10 @@
           <div class="c1-b-item"><img class="av" data-asset="april" alt="April"><span>April</span></div>
         </div>
         <div class="c1-stats">
-          <div class="c1-stat"><strong class="count" data-to="1613" data-start="20200" data-dur="1400">0</strong><span>Messages</span></div>
-          <div class="c1-stat"><strong class="count" data-to="177" data-start="20350" data-dur="1200">0</strong><span>Photos &amp; Videos</span></div>
-          <div class="c1-stat"><strong class="count" data-to="62" data-start="20500" data-dur="1100">0</strong><span>Reactions</span></div>
-          <div class="c1-stat"><strong class="count" data-to="283" data-start="20650" data-dur="1300">0</strong><span>Total Links</span></div>
+          <div class="c1-stat"><strong class="count" data-to="1613" data-start="17000" data-dur="1400">0</strong><span>Messages</span></div>
+          <div class="c1-stat"><strong class="count" data-to="177" data-start="17150" data-dur="1200">0</strong><span>Photos &amp; Videos</span></div>
+          <div class="c1-stat"><strong class="count" data-to="62" data-start="17300" data-dur="1100">0</strong><span>Reactions</span></div>
+          <div class="c1-stat"><strong class="count" data-to="283" data-start="17450" data-dur="1300">0</strong><span>Total Links</span></div>
         </div>
       </div>
     </section>
@@ -1592,8 +1600,8 @@
       <div class="ext-cards">
         <div class="ext-card" id="extEarly">
           <div class="ext-head"><strong>🌅 EARLIEST MORNING (≥ 4 AM)</strong><b>5:19 AM ET</b></div>
-          <p>Sep 12, 2026 — Instagram Reel (personal)</p>
-          <small>Earliest general link: 6:47 AM ET · Nov 8 — Walmart promo code!</small>
+          <p>"This is how you Divorce a narcissist"</p>
+          <small>Sep 12, 2026 · IG Reel (@oureasydivorce) · Next earliest: 6:47 AM ET (Nov 8, Walmart code)</small>
         </div>
         <div class="ext-card late" id="extLate">
           <div class="ext-head"><strong>🌙 LATEST NIGHT (12–3:59 AM)</strong><b>3:32 AM ET</b></div>
@@ -1739,7 +1747,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   const restoreUiBtn = document.getElementById('restoreUiBtn');
   const replayBtn = document.getElementById('replayBtn');
   const cardCounter = document.getElementById('cardCounter');
-  const c1Card = cards[0], c7Card = cards[8];
+  const c1Card = cards[0], c1CastCard = cards[1], c7Card = cards[9];
   const flipSlides = Array.from(document.querySelectorAll('.flip-slide'));
   const flipDots = Array.from(document.querySelectorAll('.fdot'));
   const fmSegs = Array.from(document.querySelectorAll('.fm-seg'));
@@ -1783,50 +1791,45 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   const c1Tbs = Array.from(document.querySelectorAll('#c1MsgStage .c1-tb'));
   let activeSpot = -1;
 
-  function updateCard1(ms) {
-    const isIntro = ms < 3200;
-    const isFinal = ms >= 20000;
-    const wasIntro = c1Card.classList.contains('phase-intro');
-    c1Card.classList.toggle('phase-intro', isIntro);
-    c1Card.classList.toggle('phase-final', isFinal);
-    if (wasIntro !== isIntro && typeof syncAudioUI === 'function') syncAudioUI();
-    if (isIntro) {
-      activeSpot = -1;
-      const logoPulse = 1 + Math.sin(ms / 340) * 0.045;
-      const logoTilt = Math.sin(ms / 520) * 3.5;
-      if (c1MsgLogo) c1MsgLogo.style.transform = `scale(${logoPulse.toFixed(3)}) rotate(${logoTilt.toFixed(2)}deg)`;
-      c1MsgDots.forEach((dot, k) => {
-        const bounce = Math.max(0, Math.sin(ms / 180 - k * 1.1)) * -3.5;
-        dot.setAttribute('cy', (23 + bounce).toFixed(1));
-      });
-      c1Tbs.forEach((tb, k) => {
-        const pop = easeOutCubic((ms - k * 90) / 420);
-        const baseA = (k / c1Tbs.length) * Math.PI * 2;
-        const ang = baseA + ms / 1450;
-        const isOuter = k % 2 === 1;
-        const rx = isOuter ? 105 : 88;
-        const ry = isOuter ? 70 : 58;
-        const x = Math.cos(ang) * rx;
-        const y = Math.sin(ang) * ry;
-        const bob = Math.sin(ms / 300 + k * 1.4) * 3.5;
-        const tilt = Math.sin(ms / 420 + k) * 9;
-        tb.style.opacity = String(Math.max(0, Math.min(1, pop * 1.2)).toFixed(2));
-        tb.style.transform = `translate(${x.toFixed(1)}px, ${(y + bob).toFixed(1)}px) scale(${(0.45 + pop * 0.55).toFixed(2)}) rotate(${tilt.toFixed(1)}deg)`;
-        if (tb.classList.contains('dots')) {
-          tb.querySelectorAll('i').forEach((d, di) => {
-            const dy = Math.max(0, Math.sin(ms / 150 - di * 1.15)) * -3;
-            d.style.transform = `translateY(${dy.toFixed(1)}px)`;
-          });
-        }
-      });
-      return;
-    }
+  function updateCard1Intro(ms) {
+    const logoPulse = 1 + Math.sin(ms / 340) * 0.045;
+    const logoTilt = Math.sin(ms / 520) * 3.5;
+    if (c1MsgLogo) c1MsgLogo.style.transform = `scale(${logoPulse.toFixed(3)}) rotate(${logoTilt.toFixed(2)}deg)`;
+    c1MsgDots.forEach((dot, k) => {
+      const bounce = Math.max(0, Math.sin(ms / 180 - k * 1.1)) * -3.5;
+      dot.setAttribute('cy', (23 + bounce).toFixed(1));
+    });
+    c1Tbs.forEach((tb, k) => {
+      const pop = easeOutCubic((ms - k * 90) / 420);
+      const baseA = (k / c1Tbs.length) * Math.PI * 2;
+      const ang = baseA + ms / 1450;
+      const isOuter = k % 2 === 1;
+      const rx = isOuter ? 105 : 88;
+      const ry = isOuter ? 70 : 58;
+      const x = Math.cos(ang) * rx;
+      const y = Math.sin(ang) * ry;
+      const bob = Math.sin(ms / 300 + k * 1.4) * 3.5;
+      const tilt = Math.sin(ms / 420 + k) * 9;
+      tb.style.opacity = String(Math.max(0, Math.min(1, pop * 1.2)).toFixed(2));
+      tb.style.transform = `translate(${x.toFixed(1)}px, ${(y + bob).toFixed(1)}px) scale(${(0.45 + pop * 0.55).toFixed(2)}) rotate(${tilt.toFixed(1)}deg)`;
+      if (tb.classList.contains('dots')) {
+        tb.querySelectorAll('i').forEach((d, di) => {
+          const dy = Math.max(0, Math.sin(ms / 150 - di * 1.15)) * -3;
+          d.style.transform = `translateY(${dy.toFixed(1)}px)`;
+        });
+      }
+    });
+  }
+
+  function updateCard1Cast(ms) {
+    const isFinal = ms >= 16800;
+    c1CastCard.classList.toggle('phase-final', isFinal);
     if (isFinal) {
       railNodes.forEach(n => { n.classList.add('seen'); n.classList.remove('now'); });
       if (activeSpot !== 99) { activeSpot = 99; burstConfetti(85, 0.25); }
       return;
     }
-    const si = Math.min(5, Math.floor((ms - 3200) / 2800));
+    const si = Math.min(5, Math.floor(ms / 2800));
     if (si !== activeSpot) {
       activeSpot = si;
       const p = CAST[si];
@@ -2065,7 +2068,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   let idx = 0, elapsed = 0, paused = false, holdPaused = false, lastTs = performance.now(), currentFlip = -1;
   const cardDurs = cards.map(c => Number(c.dataset.dur || 8000));
   const totalMs = cardDurs.reduce((a, b) => a + b, 0);
-  const cqCard = cards[6];
+  const cqCard = cards[7];
   const cqFlipper = document.getElementById('cqFlipper');
   const cqQOrbits = Array.from(document.querySelectorAll('.cq-qorbit'));
   const cqPills = Array.from(document.querySelectorAll('#cqTrack .q-pill'));
@@ -2101,12 +2104,12 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 
   // --- Section-synced 6-track soundtrack (hosted alongside index.html as audio/01.mp3..06.mp3) ---
   const AUDIO_SECTIONS = [
-    { src: 'audio/01.mp3', title: 'Sunny Morning',     startCard: 0,  endCard: 1  },
-    { src: 'audio/02.mp3', title: 'Curious Logic',     startCard: 2,  endCard: 5  },
-    { src: 'audio/03.mp3', title: 'Moving Day',        startCard: 6,  endCard: 7  },
-    { src: 'audio/04.mp3', title: 'Malfunction Alert', startCard: 8,  endCard: 9  },
-    { src: 'audio/05.mp3', title: 'Cyber Ping',        startCard: 10, endCard: 14 },
-    { src: 'audio/06.mp3', title: 'Pixel Parade',      startCard: 15, endCard: 16 },
+    { src: 'audio/01.mp3', title: 'Sunny Morning',     startCard: 0,  endCard: 2  },
+    { src: 'audio/02.mp3', title: 'Curious Logic',     startCard: 3,  endCard: 6  },
+    { src: 'audio/03.mp3', title: 'Moving Day',        startCard: 7,  endCard: 8  },
+    { src: 'audio/04.mp3', title: 'Malfunction Alert', startCard: 9,  endCard: 10 },
+    { src: 'audio/05.mp3', title: 'Cyber Ping',        startCard: 11, endCard: 15 },
+    { src: 'audio/06.mp3', title: 'Pixel Parade',      startCard: 16, endCard: 17 },
   ];
   const soundBtn = document.getElementById('soundBtn');
   const soundPrompt = document.getElementById('soundPrompt');
@@ -2204,7 +2207,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   function syncAudioUI() {
     if (!soundBtn) return;
     const on = soundEnabled && !audioBlocked;
-    const onC1Intro = idx === 0 && c1Card && c1Card.classList.contains('phase-intro');
+    const onC1Intro = idx === 0;
     soundBtn.classList.toggle('muted', !on);
     soundBtn.setAttribute('aria-pressed', String(on));
     const wordEl = soundBtn.querySelector('.hs-word');
@@ -2386,11 +2389,12 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     stage.classList.toggle('on-finale', i === cards.length - 1);
     document.documentElement.style.setProperty('--ambient', active.dataset.ambient || '#1d4ed8');
     cardCounter.textContent = `${i + 1}/${cards.length}`;
-    if (i === 0) updateCard1(0);
-    if (i === 6) { cqCard.classList.remove('show-list'); cqTrack.style.transform = 'translateY(0px)'; }
-    if (i === 8) { c7Card.classList.add('show-lead'); c7Card.classList.remove('show-zuck'); }
-    if (i === 9) setFlip(0, 0);
-    if (i === 16) burstConfetti(95, 0.22);
+    if (i === 0) updateCard1Intro(0);
+    if (i === 1) { c1CastCard.classList.remove('phase-final'); updateCard1Cast(0); }
+    if (i === 7) { cqCard.classList.remove('show-list'); cqTrack.style.transform = 'translateY(0px)'; }
+    if (i === 9) { c7Card.classList.add('show-lead'); c7Card.classList.remove('show-zuck'); }
+    if (i === 10) setFlip(0, 0);
+    if (i === 17) burstConfetti(95, 0.22);
     updateCardTimeline(i, 0);
     if (!opts.skipAudio) syncAudioForState({ forceSeek: !!opts.forceSeek, crossfadeMs: opts.crossfadeMs != null ? opts.crossfadeMs : 720 });
   }
@@ -2407,10 +2411,11 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     fills[i].fill.style.width = Math.min(100, (ms / dur) * 100) + '%';
     updateCounters(card, ms);
 
-    if (i === 0) updateCard1(ms);
+    if (i === 0) updateCard1Intro(ms);
+    if (i === 1) updateCard1Cast(ms);
 
-    // Card 2: slow stacked bar fill matching bottom->top row arrival
-    if (i === 1) {
+    // Card 3: slow stacked bar fill matching bottom->top row arrival
+    if (i === 2) {
       lbCards.forEach(row => {
         const bs = Number(row.dataset.bstart || 0), bd = Number(row.dataset.bdur || 1200);
         const p = easeOutCubic((ms - bs) / bd);
@@ -2420,24 +2425,24 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 3: Words per Message bars (slow bottom-to-top!)
-    if (i === 2) {
+    // Card 4: Words per Message bars (slow bottom-to-top!)
+    if (i === 3) {
       wpmFills.forEach(f => {
         const p = easeOutCubic((ms - Number(f.dataset.d || 400)) / 1000);
         f.style.width = (Number(f.dataset.w) * p) + '%';
       });
     }
 
-    // Card 4: April (giver) first slowly -> Candice (top recipient) follows slowly
-    if (i === 3) {
+    // Card 5: April (giver) first slowly -> Candice (top recipient) follows slowly
+    if (i === 4) {
       aprilBox.classList.toggle('on', ms >= 120);
       aprilTiles.forEach((t, k) => t.classList.toggle('show', ms >= 350 + k * 210));
       candiceBox.classList.toggle('on', ms >= 5000);
       candiceTiles.forEach((t, k) => t.classList.toggle('show', ms >= 5300 + k * 145));
     }
 
-    // Card 5: slow month-by-month SVG dual bars (J->D)
-    if (i === 4) {
+    // Card 6: slow month-by-month SVG dual bars (J->D)
+    if (i === 5) {
       c4Bars.forEach(({ i: m, fh, sh, bot }) => {
         const p = easeOutCubic((ms - (250 + m * 560)) / 850);
         const rf = document.getElementById(`c4f_${m}`), rs = document.getElementById(`c4s_${m}`), rt = document.getElementById(`c4t_${m}`);
@@ -2448,16 +2453,16 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 6: Topic bars (slower bottom-to-top stagger, 7 topics w/ Beach Trip split out!)
-    if (i === 5) {
+    // Card 7: Topic bars (slower bottom-to-top stagger, 7 topics w/ Beach Trip split out!)
+    if (i === 6) {
       tpFills.forEach(f => {
         const p = easeOutCubic((ms - Number(f.dataset.d || 200)) / 1350);
         f.style.width = (Number(f.dataset.w) * p) + '%';
       });
     }
 
-    // Card 7: Sherry 3D flip to thinking pose + rotating ? marks (0-5.2s) -> slow larger pills -> slow scroll
-    if (i === 6) {
+    // Card 8: Sherry 3D flip to thinking pose + rotating ? marks (0-5.2s) -> slow larger pills -> slow scroll
+    if (i === 7) {
       const showList = ms >= 5200;
       cqCard.classList.toggle('show-list', showList);
       if (!showList) {
@@ -2485,8 +2490,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       }
     }
 
-    // Card 9: Spinning red alarm (0-3.2s) -> 234 + slow logos (3.2-11.8s) -> animated Zuck + Meta apps (11.8-22s)
-    if (i === 8) {
+    // Card 10: Spinning red alarm (0-3.2s) -> 234 + slow logos (3.2-11.8s) -> animated Zuck + Meta apps (11.8-22s)
+    if (i === 9) {
       const showLead = ms < 3200;
       const showZuck = ms >= 11800;
       c7Card.classList.toggle('show-lead', showLead);
@@ -2528,23 +2533,23 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       }
     }
 
-    // Card 10: Standalone "Never Not Scrolling" 6-scene flipbook (19s -> ~3.17s/scene!)
-    if (i === 9) {
+    // Card 11: Standalone "Never Not Scrolling" 6-scene flipbook (19s -> ~3.17s/scene!)
+    if (i === 10) {
       const slice = dur / 6;
       const sIdx = Math.min(5, Math.floor(ms / slice));
       setFlip(sIdx, ((ms - sIdx * slice) / slice) * 100);
     }
 
-    // Card 11: Platform bars (slow bottom-to-top!)
-    if (i === 10) {
+    // Card 12: Platform bars (slow bottom-to-top!)
+    if (i === 11) {
       plFills.forEach(f => {
         const p = easeOutCubic((ms - Number(f.dataset.d || 200)) / 1100);
         f.style.width = (Number(f.dataset.w) * p) + '%';
       });
     }
 
-    // Card 12: Steve monthly SVG bars slow load
-    if (i === 11) {
+    // Card 13: Steve monthly SVG bars slow load
+    if (i === 12) {
       m9Bars.forEach(({ i: m, bh, bot }) => {
         const p = easeOutCubic((ms - (250 + m * 360)) / 750);
         const cur = bh * p;
@@ -2554,8 +2559,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 13: Steve's Posted Topics — spinning orbital bubbles (size = prevalence!)
-    if (i === 12) {
+    // Card 14: Steve's Posted Topics — spinning orbital bubbles (size = prevalence!)
+    if (i === 13) {
       const spin = ms / 6800; // smooth full rotation ~42s, steady visual spin
       orbNodes.forEach(({ el, t, baseAngle }, k) => {
         const enter = easeOutCubic((ms - k * 240) / 700);
@@ -2569,8 +2574,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 14: Standalone "BUZZ! BUZZ! DING!" phone vibration + zoom
-    if (i === 13) {
+    // Card 15: Standalone "BUZZ! BUZZ! DING!" phone vibration + zoom
+    if (i === 14) {
       const enter = easeOutCubic(ms / 600);
       const cycle = ms % 1600;
       const shake = cycle < 380 ? Math.sin(ms / 24) * 5 * (1 - cycle / 380) : 0;
@@ -2579,8 +2584,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       buzzFrame.style.transform = `translateX(${shake.toFixed(1)}px) scale(${(0.88 + enter * 0.12) * zoom})`;
     }
 
-    // Card 15: 24-hour SVG bars (ET) -> Earliest (6.0s) -> Latest (9.8s)
-    if (i === 14) {
+    // Card 16: 24-hour SVG bars (ET) -> Earliest (6.0s) -> Latest (9.8s)
+    if (i === 15) {
       todBars.forEach(({ i: hIdx, bh, bot, hasTxt }) => {
         const p = easeOutCubic((ms - (250 + hIdx * 170)) / 650);
         const cur = bh * p;
@@ -2592,8 +2597,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       springPopStyle(extLate, (ms - 9800) / 700);
     }
 
-    // Card 16: Busiest Day Dec 19 — slow staggered reveal of all 7 rows + footer
-    if (i === 15) {
+    // Card 17: Busiest Day Dec 19 — slow staggered reveal of all 7 rows + footer
+    if (i === 16) {
       bdRows.forEach(row => {
         springPopStyle(row, (ms - Number(row.dataset.t || 600)) / 650);
       });
@@ -2916,7 +2921,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 
   flipDots.forEach(dot => dot.addEventListener('click', (e) => {
     e.stopPropagation();
-    const s = Number(dot.dataset.s || 0), dur = cardDurs[9];
+    const s = Number(dot.dataset.s || 0), dur = cardDurs[10];
     elapsed = s * (dur / 6) + 50;
     setFlip(s, 10);
   }));
@@ -2950,8 +2955,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       if (!EXPORT_MODE) syncAudioForState({ forceSeek: true, crossfadeMs: 280 });
       document.getAnimations({ subtree: true }).forEach(a => { a.pause(); try { a.currentTime = rem; } catch (_) {} });
       particles = []; rngSeed = 20261219 + ci * 97;
-      if (ci === 0 && rem >= 20000) { burstConfetti(85, 0.25); for (let k = 0; k < Math.min(Math.floor((rem-20000)/16.67), 180); k++) stepFX(16.67); }
-      else if (ci === 16) { burstConfetti(95, 0.22); for (let k = 0; k < Math.min(Math.floor(rem/16.67), 180); k++) stepFX(16.67); }
+      if (ci === 1 && rem >= 16800) { burstConfetti(85, 0.25); for (let k = 0; k < Math.min(Math.floor((rem-16800)/16.67), 180); k++) stepFX(16.67); }
+      else if (ci === 17) { burstConfetti(95, 0.22); for (let k = 0; k < Math.min(Math.floor(rem/16.67), 180); k++) stepFX(16.67); }
       else stepFX(0);
       return { cardIndex: ci, localMs: rem };
     },
