@@ -2497,17 +2497,28 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     }
   }
 
+  let pageActive = true;
+
   function fadeEl(sIdx, target, durMs, pauseAtEnd) {
     const el = audioEls[sIdx];
     if (!el) return;
     cancelFade(sIdx);
-    if (!detectVolumeWritable(el) || durMs <= 0) {
-      if (pauseAtEnd) el.pause();
+    if (!detectVolumeWritable(el) || durMs <= 0 || document.hidden || !pageActive) {
+      if (pauseAtEnd) {
+        try { el.volume = 0; } catch (_) {}
+        el.pause();
+      }
       return;
     }
     const startVol = el.volume;
     const t0 = performance.now();
     const step = (now) => {
+      if (pauseAtEnd && (document.hidden || !pageActive)) {
+        audioFadeTimers[sIdx] = 0;
+        try { el.volume = 0; } catch (_) {}
+        el.pause();
+        return;
+      }
       const p = Math.min(1, (now - t0) / durMs);
       const e = 1 - Math.pow(1 - p, 2);
       try { el.volume = Math.max(0, Math.min(1, startVol + (target - startVol) * e)); } catch (_) {}
@@ -2543,7 +2554,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   }
 
   function shouldPlayAudio() {
-    return !EXPORT_MODE && soundEnabled && !paused && !holdPaused && !shotOpen && !document.hidden;
+    return !EXPORT_MODE && soundEnabled && !paused && !holdPaused && !shotOpen && !document.hidden && pageActive;
   }
 
   function seekAudioSafely(el, sec) {
@@ -2562,10 +2573,23 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   }
 
   function pauseAllAudio(fadeMs = 180) {
+    const immediate = fadeMs <= 0 || document.hidden || !pageActive;
     audioEls.forEach((el, sIdx) => {
-      if (!el || el.paused) return;
-      fadeEl(sIdx, 0, fadeMs, true);
+      if (!el) return;
+      if (immediate) {
+        cancelFade(sIdx);
+        try { el.volume = 0; } catch (_) {}
+        el.pause();
+      } else if (!el.paused) {
+        fadeEl(sIdx, 0, fadeMs, true);
+      }
     });
+  }
+
+  function stopAudioImmediately() {
+    pageActive = false;
+    pauseAllAudio(0);
+    syncAudioUI();
   }
 
   function syncAudioForState(opts = {}) {
@@ -2990,7 +3014,32 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       old.release().catch(() => {});
     }
   }
-  document.addEventListener('visibilitychange', () => { syncWakeLock(); syncAudioForState({ fadeOutMs: 120 }); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAudioImmediately();
+    } else {
+      pageActive = true;
+      syncAudioForState({ fadeOutMs: 0 });
+    }
+    syncWakeLock();
+  });
+  window.addEventListener('pagehide', () => { stopAudioImmediately(); syncWakeLock(); });
+  window.addEventListener('beforeunload', () => { stopAudioImmediately(); });
+  document.addEventListener('freeze', () => { stopAudioImmediately(); });
+  window.addEventListener('blur', () => { stopAudioImmediately(); syncWakeLock(); });
+  window.addEventListener('focus', () => {
+    pageActive = true;
+    syncWakeLock();
+    syncAudioForState({ crossfadeMs: 240 });
+  });
+  window.addEventListener('pageshow', () => {
+    pageActive = !document.hidden;
+    syncWakeLock();
+    syncAudioForState({ crossfadeMs: 240 });
+  });
+  document.querySelectorAll('a[href]').forEach(a => {
+    a.addEventListener('click', () => { stopAudioImmediately(); syncWakeLock(); });
+  });
   ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
     window.addEventListener(ev, (e) => {
       if (shouldKeepAwake() && (!wakeLock || wakeLock.released)) syncWakeLock();
@@ -3311,7 +3360,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 
   function loop(now) {
     const dt = Math.min(80, Math.max(0, now - lastTs)); lastTs = now;
-    if (!EXPORT_MODE && !paused && !holdPaused && !shotOpen) {
+    if (!EXPORT_MODE && !paused && !holdPaused && !shotOpen && !document.hidden && pageActive) {
       elapsed += dt; updateCardTimeline(idx, elapsed);
       if (elapsed >= cardDurs[idx]) { if (idx < cards.length - 1) applyCard(idx + 1, 1); else { paused = true; syncPauseUI({ fadeOutMs: 1200 }); } }
       stepFX(dt);
