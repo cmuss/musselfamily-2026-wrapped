@@ -1781,7 +1781,28 @@
     </section>
 
     <!-- #7 SHERRY — 3D FLIP TO THINKING POSE + ROTATING ? -> 32 QUESTIONS (33s) -->
-    <!-- #10 NEW: CAT MOM MVP — 3D FLIP TO CAT POSE + ORBITING CATS -> 6 POLAROIDS (16.5s) -->
+    <!-- #10 FAMILY CAMERA ROLL — OPTION A POLAROID GRID (14s) -->
+    <section class="card ccam" data-dur="14000" data-ambient="#ff4d6d" data-card-key="camroll">
+      <div class="kicker volt pop" style="--d:0.04s">Act I · Jan – Dec 25, 2026</div>
+      <h2 class="h-lg pop" style="--d:0.08s">Family Camera Roll</h2>
+      <div class="cam-grid" id="camGrid">
+        <div class="pol" style="--rot:-2.4deg"><img data-asset="gp_144" alt="Jan snowstorm"><span>Jan Snow</span></div>
+        <div class="pol" style="--rot:1.8deg"><img data-asset="gp_133" alt="Feb family selfie"><span>Feb Crew</span></div>
+        <div class="pol" style="--rot:-1.6deg"><img data-asset="gp_129" alt="Pup pat"><span>Pup Pat</span></div>
+        <div class="pol" style="--rot:2.2deg"><img data-asset="gp_126" alt="Sherry cake"><span>May Cake</span></div>
+        <div class="pol" style="--rot:-2deg"><img data-asset="gp_095" alt="Beach house group"><span>Beach Fam</span></div>
+        <div class="pol" style="--rot:1.6deg"><img data-asset="gp_085" alt="Rehoboth sunset"><span>Rehoboth</span></div>
+        <div class="pol" style="--rot:2.4deg"><img data-asset="gp_080" alt="Blue Rocks moose hats"><span>Blue Rocks</span></div>
+        <div class="pol" style="--rot:-2.1deg"><img data-asset="gp_049" alt="Ren Faire"><span>Ren Faire</span></div>
+        <div class="pol" style="--rot:1.9deg"><img data-asset="gp_044" alt="Halloween"><span>Halloween</span></div>
+        <div class="pol" style="--rot:-1.8deg"><img data-asset="gp_027" alt="Sleigh and reindeer"><span>Nov Lights</span></div>
+        <div class="pol" style="--rot:2.2deg"><img data-asset="gp_022" alt="Cats by Christmas tree"><span>Tree Cats</span></div>
+        <div class="pol" style="--rot:-2.3deg"><img data-asset="gp_006" alt="Christmas morning"><span>Xmas AM</span></div>
+      </div>
+      <p class="cam-foot pop" style="--d:6.2s">12 favorite snapshots from 163 group-chat photos</p>
+    </section>
+
+    <!-- #11 CAT MOM MVP — 3D FLIP TO CAT POSE + ORBITING CATS -> 6 POLAROIDS (16.5s) -->
     <section class="card ccat" data-dur="16500" data-ambient="#9d174d" data-card-key="catmom">
       <div class="ccat-intro" id="ccatIntro">
         <div class="ccat-stage">
@@ -1936,27 +1957,6 @@
         </div>
         <p class="c6-foot" id="c6Foot">Earned 4 of April's 5 🎉 celebration tapbacks!</p>
       </div>
-    </section>
-
-    <!-- #12 NEW: FAMILY CAMERA ROLL — OPTION A POLAROID GRID (14s) -->
-    <section class="card ccam" data-dur="14000" data-ambient="#ff4d6d" data-card-key="camroll">
-      <div class="kicker volt pop" style="--d:0.04s">Act I Finale · Jan – Dec 25, 2026</div>
-      <h2 class="h-lg pop" style="--d:0.08s">Family Camera Roll</h2>
-      <div class="cam-grid" id="camGrid">
-        <div class="pol" style="--rot:-2.4deg"><img data-asset="gp_144" alt="Jan snowstorm"><span>Jan Snow</span></div>
-        <div class="pol" style="--rot:1.8deg"><img data-asset="gp_133" alt="Feb family selfie"><span>Feb Crew</span></div>
-        <div class="pol" style="--rot:-1.6deg"><img data-asset="gp_129" alt="Pup pat"><span>Pup Pat</span></div>
-        <div class="pol" style="--rot:2.2deg"><img data-asset="gp_126" alt="Sherry cake"><span>May Cake</span></div>
-        <div class="pol" style="--rot:-2deg"><img data-asset="gp_095" alt="Beach house group"><span>Beach Fam</span></div>
-        <div class="pol" style="--rot:1.6deg"><img data-asset="gp_085" alt="Rehoboth sunset"><span>Rehoboth</span></div>
-        <div class="pol" style="--rot:2.4deg"><img data-asset="gp_080" alt="Blue Rocks moose hats"><span>Blue Rocks</span></div>
-        <div class="pol" style="--rot:-2.1deg"><img data-asset="gp_049" alt="Ren Faire"><span>Ren Faire</span></div>
-        <div class="pol" style="--rot:1.9deg"><img data-asset="gp_044" alt="Halloween"><span>Halloween</span></div>
-        <div class="pol" style="--rot:-1.8deg"><img data-asset="gp_027" alt="Sleigh and reindeer"><span>Nov Lights</span></div>
-        <div class="pol" style="--rot:2.2deg"><img data-asset="gp_022" alt="Cats by Christmas tree"><span>Tree Cats</span></div>
-        <div class="pol" style="--rot:-2.3deg"><img data-asset="gp_006" alt="Christmas morning"><span>Xmas AM</span></div>
-      </div>
-      <p class="cam-foot pop" style="--d:6.2s">12 favorite snapshots from 163 group-chat photos</p>
     </section>
 
     <!-- #13 ACT II: SPINNING ALARM -> 242 + LOGOS -> ZUCK + META LOGOS (22s) -->
@@ -2273,10 +2273,10 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   const lgFills = Array.from(document.querySelectorAll('.lg-fill'));
   const phFills = Array.from(document.querySelectorAll('.ph-fill'));
   const catPols = Array.from(document.querySelectorAll('#catGrid .cpol'));
-  const ccatCard = cards[9];
+  const ccatCard = cards[10];
   const ccatFlipper = document.getElementById('ccatFlipper');
   const ccatOrbits = Array.from(document.querySelectorAll('.ccat-orbit'));
-  const c6Card = cards[11];
+  const c6Card = cards[12];
   const c6Flipper = document.getElementById('c6Flipper');
   const c6Orbits = Array.from(document.querySelectorAll('.c6-orbit'));
   const c6Steps = Array.from(document.querySelectorAll('.c6-body .ht-item'));
@@ -2602,7 +2602,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   let idx = 0, elapsed = 0, paused = false, holdPaused = false, lastTs = performance.now(), currentFlip = -1;
   const cardDurs = cards.map(c => Number(c.dataset.dur || 8000));
   const totalMs = cardDurs.reduce((a, b) => a + b, 0);
-  const cqCard = cards[10];
+  const cqCard = cards[11];
   const cqFlipper = document.getElementById('cqFlipper');
   const cqQOrbits = Array.from(document.querySelectorAll('.cq-qorbit'));
   const cqPills = Array.from(document.querySelectorAll('#cqTrack .q-pill'));
@@ -2952,10 +2952,10 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     if (i === 1) { c1CastCard.classList.remove('phase-final'); updateCard1Cast(0); }
     if (i === 5) lgFills.forEach(f => f.style.width = '0%');
     if (i === 7) phFills.forEach(f => f.style.width = '0%');
-    if (i === 9) { ccatCard.classList.remove('show-grid'); ccatFlipper.style.transform = 'rotateY(0deg)'; catPols.forEach(p => p.classList.remove('on')); }
-    if (i === 10) { cqCard.classList.remove('show-list'); cqTrack.style.transform = 'translateY(0px)'; }
-    if (i === 11) { c6Card.classList.remove('show-tl'); c6Flipper.style.transform = 'rotateY(0deg)'; c6Steps.forEach(s => { s.style.opacity = '0'; s.style.transform = ''; }); c6Foot.style.opacity = '0'; }
-    if (i === 12) camPols.forEach(p => p.classList.remove('on'));
+    if (i === 9) camPols.forEach(p => p.classList.remove('on'));
+    if (i === 10) { ccatCard.classList.remove('show-grid'); ccatFlipper.style.transform = 'rotateY(0deg)'; catPols.forEach(p => p.classList.remove('on')); }
+    if (i === 11) { cqCard.classList.remove('show-list'); cqTrack.style.transform = 'translateY(0px)'; }
+    if (i === 12) { c6Card.classList.remove('show-tl'); c6Flipper.style.transform = 'rotateY(0deg)'; c6Steps.forEach(s => { s.style.opacity = '0'; s.style.transform = ''; }); c6Foot.style.opacity = '0'; }
     if (i === 13) { c7Card.classList.add('show-lead'); c7Card.classList.remove('show-zuck'); }
     if (i === 14) setFlip(0, 0);
     if (i === 21) burstConfetti(95, 0.22);
@@ -3041,8 +3041,15 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       });
     }
 
-    // Card 10: Cat Mom MVP — 3D flip to cat pose + orbiting cat emojis (0-5.0s) -> 6 Polaroids (5.0-16.5s)
+    // Card 10: Family Camera Roll Polaroid Grid (staggered Jan -> Christmas drop-in!)
     if (i === 9) {
+      camPols.forEach((pol, k) => {
+        pol.classList.toggle('on', ms >= 280 + k * 420);
+      });
+    }
+
+    // Card 11: Cat Mom MVP — 3D flip to cat pose + orbiting cat emojis (0-5.0s) -> 6 Polaroids (5.0-16.5s)
+    if (i === 10) {
       const showGrid = ms >= 5000;
       ccatCard.classList.toggle('show-grid', showGrid);
       if (!showGrid) {
@@ -3065,8 +3072,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       }
     }
 
-    // Card 11: Sherry 3D flip to thinking pose + rotating ? marks (0-5.2s) -> slow larger pills -> slow scroll
-    if (i === 10) {
+    // Card 12: Sherry 3D flip to thinking pose + rotating ? marks (0-5.2s) -> slow larger pills -> slow scroll
+    if (i === 11) {
       const showList = ms >= 5200;
       cqCard.classList.toggle('show-list', showList);
       if (!showList) {
@@ -3094,8 +3101,8 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
       }
     }
 
-    // Card 12: Candice Got the House — 3D flip to house keys + chore emojis (0-5.0s) -> 6-step timeline (5.0-20.0s)
-    if (i === 11) {
+    // Card 13: Candice Got the House — 3D flip to house keys + chore emojis (0-5.0s) -> 6-step timeline (5.0-20.0s)
+    if (i === 12) {
       const showTl = ms >= 5000;
       c6Card.classList.toggle('show-tl', showTl);
       if (!showTl) {
@@ -3117,13 +3124,6 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
         });
         c6Foot.style.opacity = String(Math.max(0, Math.min(1, (tm - 7400) / 700)));
       }
-    }
-
-    // Card 13: Family Camera Roll Polaroid Grid (staggered Jan -> Christmas drop-in!)
-    if (i === 12) {
-      camPols.forEach((pol, k) => {
-        pol.classList.toggle('on', ms >= 280 + k * 420);
-      });
     }
 
     // Card 14: Spinning red alarm (0-3.2s) -> 242 + slow logos (3.2-11.8s) -> animated Zuck + Meta apps (11.8-22s)
