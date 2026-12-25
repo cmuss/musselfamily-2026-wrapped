@@ -2754,17 +2754,17 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     if (!soundBtn) return;
     const on = soundEnabled && !audioBlocked;
     const onC1Intro = idx === 0;
-    soundBtn.classList.toggle('muted', !on);
-    soundBtn.setAttribute('aria-pressed', String(on));
+    soundBtn.classList.toggle('muted', !soundEnabled);
+    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
     const wordEl = soundBtn.querySelector('.hs-word');
-    if (wordEl) wordEl.textContent = on ? 'On' : 'Off';
+    if (wordEl) wordEl.textContent = soundEnabled ? 'On' : 'Off';
     if (c1SoundCta) {
       const showCta = !EXPORT_MODE && onC1Intro && !paused && !holdPaused && !shotOpen;
       c1SoundCta.classList.toggle('show', showCta);
       c1SoundCta.classList.toggle('is-on', on);
       c1SoundCta.classList.toggle('is-muted', !soundEnabled);
       const lbl = c1SoundCta.querySelector('.cs-label');
-      if (lbl) lbl.textContent = on ? 'Sound On · Tap to Mute' : 'Tap to Play with Sound';
+      if (lbl) lbl.textContent = on ? 'Sound On · Tap to Mute' : (soundEnabled ? 'Tap to Play with Sound' : 'Sound Off · Tap to Unmute');
     }
     if (soundPrompt) {
       soundPrompt.classList.toggle('show', !EXPORT_MODE && !onC1Intro && soundEnabled && audioBlocked && !paused && !holdPaused && !shotOpen);
@@ -2853,6 +2853,7 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
     }
 
     if (el.paused) {
+      el.muted = false;
       if (detectVolumeWritable(el)) el.volume = 0;
       let p;
       try { p = el.play(); } catch (_) { p = null; }
@@ -3309,8 +3310,9 @@ const ASSETS = {"april": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
   document.querySelectorAll('a[href]').forEach(a => {
     a.addEventListener('click', () => { stopAudioImmediately(); syncWakeLock(); });
   });
-  ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(ev => {
     window.addEventListener(ev, (e) => {
+      if (!document.hidden) pageActive = true;
       if (shouldKeepAwake() && (!wakeLock || wakeLock.released)) syncWakeLock();
       if (soundEnabled && audioBlocked && shouldPlayAudio()) {
         if (e && e.target && e.target.closest && e.target.closest('#soundBtn, #pauseBtn, #shotBtn, #soundPrompt, #c1SoundCta')) return;
